@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek · 海外社媒调研报告</title>
+<style>
+:root{--orange:#D9762E;--green:#2F5D3A;--bg:#FBF7F0;--card:#fff;--ink:#2B2B2B;--muted:#7a7066;--line:#eee6da;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px}
+header{border-bottom:3px solid var(--orange);padding-bottom:18px;margin-bottom:24px}
+h1{font-size:26px;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);font-size:13.5px}
+.score-box{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:22px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.score-num{font-size:58px;font-weight:800;line-height:1;min-width:110px;text-align:center}
+.score-num small{font-size:16px;font-weight:600;color:var(--muted)}
+.score-meta{font-size:14.5px}
+.score-meta .lbl{font-size:20px;font-weight:700;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat .v{font-size:24px;font-weight:800;color:var(--orange)}
+.stat .k{font-size:13px;color:var(--muted);margin-top:2px}
+.stat .d{font-size:11px;color:#a39a8e;margin-top:2px;word-break:break-word}
+.section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.section h2{font-size:19px;color:var(--green);margin:0 0 12px;border-left:5px solid var(--orange);padding-left:12px}
+.section p{margin:0 0 8px}
+ul{margin:6px 0;padding-left:20px}li{margin:6px 0}
+.empty{color:#a39a8e;font-size:13px;margin:0}
+.ev{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;background:#F6EFE4;color:var(--green);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.sm{padding:1px 8px;font-size:11px;margin-right:6px}
+.sub-h{font-size:15px;color:var(--orange);margin:18px 0 8px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.post-card{display:flex;gap:14px;background:#fffaf3;border:1px solid #f0e6d8;border-radius:14px;padding:14px}
+.post-rank{font-size:14px;font-weight:800;color:#fff;background:var(--orange);border-radius:10px;min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
+.post-title{font-weight:700;font-size:14.5px;line-height:1.5;word-break:break-word}
+.post-meta{font-size:12px;color:var(--muted);margin:3px 0}
+.post-stats{font-size:13px;color:var(--green);display:flex;gap:12px;flex-wrap:wrap}
+.post-stats .eng{font-weight:700}
+.pill.sm.warn,.warn{color:#B07A12}
+.post-link{display:inline-block;font-size:11.5px;color:#9a8f80;margin-top:4px;word-break:break-all;text-decoration:none}
+.post-link:hover{text-decoration:underline}
+.cmt{padding:10px 0;border-bottom:1px dashed var(--line)}
+.cmt:last-child{border-bottom:0}
+.cmt-head{font-size:12px;color:var(--muted)}
+.cmt-text{font-size:14px;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.tags{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tag-card{background:#fffaf3;border:1px solid #f0e6d8;border-radius:12px;padding:14px}
+.tag-card h4{margin:0 0 6px;color:var(--orange);font-size:15px}
+.per-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.per-card{background:#fffaf3;border:1px solid #f0e6d8;border-radius:12px;padding:13px}
+.per-name{font-weight:700;color:var(--green)}
+.per-age{font-size:12px;color:var(--muted);margin-bottom:6px}
+.per-row{font-size:13px;margin:3px 0}
+.per-row b{color:var(--orange);margin-right:6px}
+.note-row{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.note-row:last-child{border-bottom:0}
+.sent{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:600;flex:none}
+.sent.pos{background:#EAF4EE;color:#2F6B45}.sent.neg{background:#FBEAEA;color:#A02B2B}.sent.neu{background:#F3EFE8;color:#7a7066}
+.meta{font-size:12px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.8}
+.caveat{font-size:12px;color:var(--muted);background:#fffaf3;border:1px dashed #e7dccb;border-radius:10px;padding:10px 12px;margin-top:10px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.tags,.per-grid{grid-template-columns:1fr}.score-box{flex-direction:column;text-align:center}.table-wrap{overflow-x:auto}}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>deepseek · 海外社媒调研报告</h1>
+  <div class="sub">关键词：deepseek（扩展：deep seek, deepseek r1, deepseek v3） ｜ 平台：TikTok / Instagram / YouTube / Reddit / X (Twitter) ｜ 时间：last-3-months ｜ 模式：完整模式 ｜ 数据来源：Monid</div>
+</header>
+
+<div class="score-box">
+  <div class="score-num" style="color:#2F6B45">84<small>/100</small></div>
+  <div class="score-meta">
+    <div class="lbl" style="color:#2F6B45">🟢 海外声量强劲，口碑以「开源 + 性价比」为主线（平台分化明显）</div>
+    <div>综合评分基于讨论热度、需求与痛点强度、竞争缺口、付费/转化可行性、扩散性五个维度，由 Agent 结合抓取到的帖子与评论分析得出。</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="v">相关帖子</div><div class="k">51/57</div><div class="d">相关/检索总数</div></div><div class="stat"><div class="v">抓取评论</div><div class="k">423</div><div class="d">高赞样本</div></div><div class="stat"><div class="v">覆盖平台</div><div class="k">5</div><div class="d">tiktok · instagram · youtube · reddit · x</div></div><div class="stat"><div class="v">平均互动</div><div class="k">29298</div><div class="d">各平台相关帖均值</div></div>
+</div>
+
+<div class="section"><h2>核心结论</h2><p>近 3 个月海外社媒对 DeepSeek 的讨论由官方发布节奏驱动：X 上 @deepseek_ai 的 V4.1-Flash-1214、V4.1-Flash-1017、DeepInfer 开源三条帖各获 6.45M–8.58M 播放、37K–50K 点赞；YouTube 科技频道在 12/15–12/18 集中跟进（@albertolgaard 633K、@TwoMinutePapers 402K、@theAIsearch 303K、@matthew_berman 225K 播放）。口碑主线非常一致：开源、便宜、迭代快——「Deepseek is the reason we have cheap Luna and Haiku models」（YT 236 赞）、「Open source, as always」。但讨论结构严重分化：TikTok 热度最高的是俄语区的梗图/娱乐化内容（Top 5 全为俄语，@yanerjk 一条 1.03M 播放、287.6K 赞），把 DeepSeek 当「Дипсик」梗角色而非产品；Reddit 技术社区则集中在三类质疑：低显存本地跑的营销夸大（r/LocalLLaMA 1.9K 赞）、与 Claude 订阅制的性价比之争（r/DeepSeek 212 赞）、数据安全与地缘政治顾虑。Instagram 以新闻搬运账号为主，互动极低（最高 2,262 赞）。综合判断：品牌热度与开发者好感强，真正需要管理的是「本地部署夸大宣传」和「数据安全/审查」两类信任风险。样本为 51 条相关帖 + 423 条评论，X 以官方账号为主、Reddit 样本仅 7 帖，置信度中等。</p></div>
+
+<div class="section"><h2>主要批评与争议</h2><ul class=""><li>低显存本地部署宣传被指夸大 — [reddit] r/LocalLLaMA 帖「Stop Advertising Running Deepseek-v4.1-Flash with 12 or 16GB Cards! You Know that's a Pile of BS!」1.9K upvotes；高赞 @suicidaleggroll（372 赞）要求「广告 decode 速度必须同时给 prefill 速度和量化方式」</li><li>本地跑得动的门槛被低估 — [youtube] @Devorkan（155 赞）：「you can run it locally… if you happen to live in a datacenter」</li><li>API 超低价不等于总成本更低 — [reddit] @Present_Resource4022（26 赞）评 125M tokens/$1 促销：「it's just 125m tokens that runs out very fast… not worth switching over just for 30 minutes worth of usage」</li><li>与订阅制产品比较时处于劣势 — [reddit] 帖「Claude $20 is better than DeepSeek api」（212 赞）；@TimelyLivingCore（132 赞）称 Claude「guardrails」可接受，@KroniklyOnline（23 赞）反驳「$20 的 Claude/Codex 经常卡在 5 小时限额」</li><li>数据安全与地缘政治质疑 — [reddit] 帖「Is deepseek really that unsafe with data or is it western fear mongering?」（75 赞、122 评论）；[instagram] @ai.with.100 搬运「US orders federal agencies to remove China's DeepSeek AI」</li><li>内容审查/「无审查版」话题两极化 — [youtube] @albertolgaard「The new DeepSeek Model, but 100% uncensored」633K 播放；评论区与 TikTok 评论区出现涉政调侃（[tiktok] 一条涉及台湾问题的调侃评论获 1,369 赞），此类话题在海外评论区反复出现、不宜展开</li><li>版本命名与更新节奏被调侃 — [x] @happy__eng（1,294 赞）：「impressive that you don't even bump the 'V4.1' number with updates like that」</li><li>技术帖真实性受质疑 — [reddit] Deepseek tier list（1.5K 赞）评论区多人指图表是 AI slop（@superlaser97 68 赞、@South_Western1263 25 赞）</li></ul></div>
+<div class="section"><h2>竞争格局与替代方案</h2><ul class=""><li>Anthropic Claude 是主要对标与「反派」：价格高、护栏严，但订阅制体验稳定；被反复拿来与 DeepSeek API 比价（[youtube] @YoYo-dm3dh 313 赞：「Anthropic: You're all gonna die!!! Meanwhile… Deepseek drops off the best models dollar per pound」）</li><li>OpenAI GPT / ChatGPT：在梗图与对比视频里出现（TikTok「GPT vs DeepSeek」、YouTube「GPT-6.3 Astra vs DeepSeek」），开源议题上被视为「closed」反例（[x] @realzecod 3,993 赞）</li><li>Google Gemini：TikTok 评论区出现「лучше вместо дипсика был гемини」（4,302 赞）等替代推荐</li><li>Qwen 等开源模型：本地部署场景的并列选择（[youtube] @CANT_FEAR_YOUR_OWN_WORLD 53 赞称 Qwen4 35B 本地表现惊人）</li><li>第三方推理/托管商生态：V4.1-Flash-1214 上线 28 个 API 端点、20 家供应商（[x] @ArtificialAnlys）；@fenrir-ai-inference 等以 $0.008/M 促销价转售</li><li>本地运行工具链：Unsloth Dynamic GGUF、OpenCode 免费接入教程（[x] @UnslothAI 1,591 赞；[youtube] @softwaregent7443 17.4K 播放）</li></ul></div>
+<div class="section"><h2>关键信号与证据</h2><ul class=""><li>官方发布仍是最大流量入口，单帖 600 万级播放<span class="ev">证据：[x] @deepseek_ai V4.1-Flash-1214（6.45M 播放、50.4K 赞、2.6K 回复）；DeepInfer 开源（7.34M 播放）；V4.1-Flash-1017（8.58M 播放）</span></li><li>YouTube 科技媒体形成稳定的「每次发布必测评」节奏，12/15–12/18 四条视频合计 1.56M 播放<span class="ev">证据：[youtube] @albertolgaard 633K、@TwoMinutePapers 402K、@theAIsearch 303K、@matthew_berman 225K</span></li><li>「开源」是最高共鸣的品牌资产<span class="ev">证据：[x] @realzecod（3,993 赞）「OpenAI… ended up staying closed」；@UnslothAI（1,591 赞）「can't wait to make GGUFs」；[youtube] @mohit6215（213 赞）「Deepseek comes out of the cave, moggs the whole ai industry and then disappears」</span></li><li>性价比叙事已外溢为行业基准<span class="ev">证据：[youtube] @StraussBR（236 赞）「Deepseek is the reason we have cheap Luna and Haiku models on the first place」；[x] @0x0SojalSec（1,441 赞）称其为「Opus 5.5 level model roughly 92–97% cheaper」</span></li><li>技术圈认可「模型强、更新快」，但用「日更 Flash」的节奏感表达<span class="ev">证据：[reddit] @StrikerEureka85（128 赞）「ever since 4.1 flash came out, i've been daily-driving it… i'm a huge deepseek fan」；[tiktok] @raymundoojeda1 87.6K 播放「V4.1 Flash runs at 102 tokens per second」</span></li><li>华为昇腾/NVIDIA 混合训练成为差异化话题<span class="ev">证据：[youtube] @gelinrefira（187 赞）指出 V4.1 已用华为 Ascend 栈、逐步离开 CUDA；[tiktok] @tysn.dev 37.5K 播放「Half trained on Huawei and half on Nvidia」；@TechNetworkYT「DeepSeek Just Built What NVIDIA Feared Most!」</span></li><li>审查/无审查是海外用户最直接的体验分歧点<span class="ev">证据：[youtube] @XXSD-q6y（78 赞）「i never managed to get anything being denied by DeepSeek… doesnt even need an uncensored model」；@CloudServerQ（67 赞）「more worried about what the 'good' model wouldn't tell me」</span></li><li>俄语区是 TikTok 最大的声量池，但内容以娱乐梗为主<span class="ev">证据：[tiktok] Top 5 全为俄语（@yanerjk 1.03M 播放 / 287.6K 赞、@waz… 887K、@redkiprosto 1.01M、@nibik.gl 751K），话题标签为 #мем #нейросети #дипсик</span></li></ul></div>
+<div class="section"><h2>机会与启示</h2><ul class=""><li>对开发者工具/云厂商：DeepSeek 低价 API 正在把「agent 跑量」成本打下来，围绕 V4.1-Flash 做托管、评测、prompt/agent 编排是明确需求（28 个端点 / 20 家供应商已经在抢位）</li><li>对内容创作者/媒体：海外用户爱看「同题对比 + 实测」，尤其愿意看 DeepSeek vs Claude/GPT 在真实任务（Blender 建模、电脑操作、长程 agent）上的对比；纯「跑分」内容的信任度在下降</li><li>对本地部署生态：真实可信的显存/速度实测（含 prefill、量化级别、硬件配置）是稀缺内容，能直接接住 r/LocalLLaMA 的质疑流量</li><li>对出海品牌：DeepSeek 的名字在俄语区 TikTok 是自带流量的梗载体，硬广会被当笑话看，结合梗/娱乐化包装才有触达</li><li>对安全/合规服务商：数据安全与政府禁用议题持续出现，面向欧美企业客户的合规部署（私有化/审计）存在明确需求</li></ul></div>
+<div class="section"><h2>对品牌 / 观察者的建议</h2><ul class=""><li>若做 DeepSeek 相关产品/内容：主叙事用「开源 + 每美元性能 + 真实可复现测试」，不要引用未经核实的低显存本地跑数据，否则会被 r/LocalLLaMA 这类社区公开拆台</li><li>面向欧美企业客户时提前准备数据安全与托管位置 FAQ（可引用官方开源/自托管路线），因为这是 Reddit/Instagram 上最持久的负面议题</li><li>做海外传播时按平台分工：X 追官方发布与开发者 KOL（@UnslothAI 等），YouTube 找测评型频道（@albertolgaard、@TwoMinutePapers 类）做长内容，TikTok 用俄语/英语梗或对比挑战而非产品说明</li><li>不要把 X 当舆情温度计：本次 X 高互动几乎全部来自 @deepseek_ai 官方账号及自评串，独立第三方讨论被严重低估，需结合 Reddit/YouTube 判断真实口碑</li><li>竞品监测重点看 Claude/OpenAI 订阅制 vs API 的比价帖，这是海外用户切换与否的核心决策点</li></ul></div>
+
+<div class="section"><h2>平台数据概览</h2>
+  <div class="table-wrap"><table>
+  <thead><tr><th>平台</th><th>帖子</th><th>相关</th><th>评论抓取</th><th>总播放</th><th>总点赞</th><th>总评论</th><th>均互动</th></tr></thead>
+  <tbody><tr>
+    <td><span class="pill">TikTok</span></td>
+    <td>20</td><td>16</td><td>80</td>
+    <td>5.77M</td><td>1.08M</td><td>11.1K</td><td>113.6K</td>
+  </tr><tr>
+    <td><span class="pill">Instagram</span></td>
+    <td>10</td><td>10</td><td>19</td>
+    <td>0</td><td>2.3K</td><td>46</td><td>244</td>
+  </tr><tr>
+    <td><span class="pill">YouTube</span></td>
+    <td>10</td><td>10</td><td>80</td>
+    <td>1.85M</td><td>25.1K</td><td>2.2K</td><td>3.2K</td>
+  </tr><tr>
+    <td><span class="pill">Reddit</span></td>
+    <td>7</td><td>7</td><td>100</td>
+    <td>0</td><td>4.1K</td><td>1.4K</td><td>975</td>
+  </tr><tr>
+    <td><span class="pill">X (Twitter)</span></td>
+    <td>10</td><td>8</td><td>144</td>
+    <td>25.22M</td><td>157.1K</td><td>7.0K</td><td>28.5K</td>
+  </tr></tbody>
+  </table></div>
+  <div class="caveat">各平台互动口径：TikTok = 赞 + 藏×2 + 转×3 + 评×3；YouTube = 赞 + 评×3；Reddit = 赞 + 评×2；X = 赞 + 回复×3 + 转发×3；Instagram 主端点只返回播放量（互动按播放量计），hashtag 回退端点返回真实点赞与评论（按 赞 + 评×3），以各帖标注为准，不可混比。</div>
+</div>
+
+<div class="section"><h2>各平台热帖 Top 3</h2><h3 class="sub-h">TikTok</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">Смогут ли Chat GPT и DeepSeek пройти игру «Огонь и Вода»? Ютуб: Янер #нейросеть #chatgpt #deepseek </div>
+        <div class="post-meta">@yanerjk · 2026-12-22</div>
+        <div class="post-stats"><span>👁 1.03M</span><span>❤ 287.6K</span><span>💬 2.2K</span><span>🔁 25.3K</span><span>⭐ 30.5K</span><span class="eng">互动 430.9K</span></div>
+        <a class="post-link" href="https://www.tiktok.com/@yanerjk/video/7722189612004855061" target="_blank" rel="noopener">https://www.tiktok.com/@yanerjk/video/7722189612004855061</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek — это китайская компания и разработанная ею серия больших языковых моделей (LLM) искусственного интеллекта. Она стала широко известна благодаря тому, что предложила модели, сравнимые по возможностям с лидерами рынка (например, GPT-4o), но при этом значительно дешевле в обучении и с открытым исходным кодом. 📌 Ключевые особенности · Высокая эффективность при низкой стоимости: Главная «фишка» DeepSeek. Если ведущие модели обучались на десятки миллионов долларов, то DeepSeek потратила около $5,6 млн на обучение своей модели V3. Это стало возможным благодаря инновационной архитектуре (например, «смесь экспертов» — MoE), которая активирует только нужные части модели для ответа на запрос. · Открытый исходный код (Open Source): В отличие от многих конкурентов, DeepSeek выкладывает код, веса и технические детали моделей в открытый доступ. Это позволяет разработчикам по всему миру бесплатно использовать, модифицировать и улучшать технологию. · Признание в мире: Выход модели DeepSeek-R1 в начале 2025 года произвел эффект «разорвавшейся бомбы». Приложение быстро вышло на первое место по загрузкам в App Store в США, обогнав ChatGPT. Эксперты и инвесторы назвали это «моментом Спутника» для ИИ, так как это бросило вызов доминированию американских компаний. 🏢 Что за компания DeepSeek (полное название — DeepSeek Artificial Intelligence Fundamental Technology Research Co., Ltd.) была основана в июле 2023 года в Ханчжоу (Китай). Её создал Лян Вэньфэн — бывший руководитель хедж-фонда High-Flyer. Компания делает ставку на фундаментальные исследования и разработку эффективных алгоритмов, а не на коммерциализацию любой ценой.#щп#deadbydaylight #дедбайдейлайт #дбд #мем </div>
+        <div class="post-meta">@wazaaaaaaaaaaaaaaaaaaai · 2026-10-09</div>
+        <div class="post-stats"><span>👁 887.2K</span><span>❤ 188.0K</span><span>💬 1.3K</span><span>🔁 50.6K</span><span>⭐ 20.4K</span><span class="eng">互动 384.3K</span></div>
+        <a class="post-link" href="https://www.tiktok.com/@wazaaaaaaaaaaaaaaaaaaai/video/7694576917801913618" target="_blank" rel="noopener">https://www.tiktok.com/@wazaaaaaaaaaaaaaaaaaaai/video/7694576917801913618</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">#мем #DeepSeekAI #ИИ #DeepSeek #fyp </div>
+        <div class="post-meta">@redkiprosto · 2026-11-26</div>
+        <div class="post-stats"><span>👁 1.01M</span><span>❤ 211.4K</span><span>💬 4.4K</span><span>🔁 7.2K</span><span>⭐ 13.6K</span><span class="eng">互动 273.2K</span></div>
+        <a class="post-link" href="https://www.tiktok.com/@redkiprosto/video/7712574013322611988" target="_blank" rel="noopener">https://www.tiktok.com/@redkiprosto/video/7712574013322611988</a>
+      </div>
+    </div></div><h3 class="sub-h">Instagram</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek’s AI agent can now build its own tools
+
+Creator Mode in DeepSeek Harness lets you describe what you want, then builds it as a plugin inside the app
+The demos include a countdown timer, a playable sandbox game, an interactive 3D model visualizer and a plugin that redesigns the entire interface
+
+There’s also a video editor, a stats dashboard and a paper reader, all built through conversation
+
+Harness is open source and still in developer preview, and some examples took several rounds to get right
+
+What would you build first?
+🎥: @DeepSeekHarness on X
+
+Follow @chatgptricks for more
+#ai #deepseek #coding #tech</div>
+        <div class="post-meta">@chatgptricks · date n/a</div>
+        <div class="post-stats"><span>❤ 2.3K</span><span>💬 39</span><span class="eng">互动 2.4K</span></div>
+        <a class="post-link" href="https://www.instagram.com/p/DfcL6jyoPYX/" target="_blank" rel="noopener">https://www.instagram.com/p/DfcL6jyoPYX/</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek has released DeepSeek-V4.1-Flash-1214, an updated AI model available through its web app, mobile app and API. The company says the update improves agentic capabilities and reduces task completion time through parallel tool calls, while existing API calls remain unchanged.
+
+With a suitable agent framework, permissions and clear instructions, DeepSeek says the model can work with a computer screen and carry out complex tasks. The company also highlights coding, 3D scene recreation and improvements in infrastructure and kernel development, measured using its own internal benchmarks.
+
+DeepSeek says the model rivals some much larger open-source models on its benchmarks, while a gap remains with leading proprietary models. Cloudflare reports improvements over the earlier 1017 release on coding-agent, computer-use and math benchmarks. The model is available on Hugging Face and ModelScope.
+
+#DeepSeek #AI #OpenSource #MachineLearning #AIAgents
+
+Sources:
+Deepseek
+Cloudflare</div>
+        <div class="post-meta">@thebitstoday · 2026-12-14</div>
+        <div class="post-stats"><span>❤ 27</span><span>💬 3</span><span class="eng">互动 36</span></div>
+        <a class="post-link" href="https://www.instagram.com/p/Dg8SgJDDP9Z/" target="_blank" rel="noopener">https://www.instagram.com/p/Dg8SgJDDP9Z/</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">DEEPSEEK JUST RELEASED A NEW OPEN AI MODEL THAT IS CLOSING THE GAP WITH CLAUDE OPUS AND GPT.
+
+Meet DeepSeek V4.1-Flash-1214, the latest upgrade to DeepSeek's open-weight AI model family.
+
+And this time, the focus is on making AI agents more autonomous, faster, and better at handling complex tasks.
+
+Here's what makes this release interesting:
+
+• Parallel tool calling: Runs multiple tools simultaneously instead of waiting for each result.
+• Computer use: Can operate a computer through supported agent frameworks.
+• Advanced coding: Shows major improvements on coding and software engineering benchmarks.
+• Long-horizon tasks: Better at handling complex workflows that require multiple steps.
+• Faster execution: Reduces task completion time without significantly shortening its outputs.
+• Open weights: Available on Hugging Face and ModelScope under the MIT license.
+• Developer support: Can be used with frameworks including DeepSeek Harness, Codex, Claude Code, and OpenCode.
+
+And the benchmark results are worth looking at.
+
+On Terminal-Bench 4.1, DeepSeek reports a score of 61.1, compared with 66.4 for Claude Opus 5.5 and 61.5 for GPT-6.2 Sol.
+
+On SWE-sweep, DeepSeek actually scores 13.1, ahead of both models in the published comparison.
+
+However, it still trails them on several other benchmarks, including computer-use and research mathematics.
+
+The bigger story is that powerful agentic AI capabilities are becoming increasingly accessible through open-weight models.
+
+DeepSeek is making it harder for developers to ignore the open-source side of the AI race.
+
+Explore the model on Hugging Face: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+Save this post and follow @askgpts for the latest AI models, open-source releases, coding agents, and technology breakthroughs.
+
+Source: DeepSeek | Official model release
+
+#deepseek #opensourceai #aicoding #aiagents #artificialintelligence
+
+{deepseek v4.1 flash, deepseek v4.1 flash 1214, deepseek ai, open weight models, open source ai, claude opus 5.5, gpt 6.2, ai benchmarks, coding agents, computer use ai, parallel tool calling, agentic ai, autonomous ai agents, ai coding, software engineering, terminal bench, swe sweep}</div>
+        <div class="post-meta">@askgpts · 2026-12-14</div>
+        <div class="post-stats"><span>❤ 0</span><span>💬 4</span><span class="eng">互动 12</span></div>
+        <a class="post-link" href="https://www.instagram.com/p/Dg77Mcckz3A/" target="_blank" rel="noopener">https://www.instagram.com/p/Dg77Mcckz3A/</a>
+      </div>
+    </div></div><h3 class="sub-h">YouTube</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">The new DeepSeek Model, but 100% uncensored... it's insane</div>
+        <div class="post-meta">@@albertolgaard · 2026-12-18</div>
+        <div class="post-stats"><span>👁 633.1K</span><span>❤ 9.1K</span><span>💬 398</span><span class="eng">互动 10.3K</span></div>
+        <a class="post-link" href="https://www.youtube.com/watch?v=Dd2BxNG-PcM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=Dd2BxNG-PcM</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek’s New AI: This Is Where It Gets Insane</div>
+        <div class="post-meta">@@TwoMinutePapers · 2026-12-16</div>
+        <div class="post-stats"><span>👁 401.5K</span><span>❤ 5.7K</span><span>💬 488</span><span class="eng">互动 7.1K</span></div>
+        <a class="post-link" href="https://www.youtube.com/watch?v=WsdgTvE8N4A" target="_blank" rel="noopener">https://www.youtube.com/watch?v=WsdgTvE8N4A</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">Deepseek did it again!</div>
+        <div class="post-meta">@@theAIsearch · 2026-12-18</div>
+        <div class="post-stats"><span>👁 303.3K</span><span>❤ 4.7K</span><span>💬 614</span><span class="eng">互动 6.5K</span></div>
+        <a class="post-link" href="https://www.youtube.com/watch?v=1XM6xhu2R2I" target="_blank" rel="noopener">https://www.youtube.com/watch?v=1XM6xhu2R2I</a>
+      </div>
+    </div></div><h3 class="sub-h">Reddit</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">Guys, for the Love of God, Stop Advertising Running Deepseek -v4.1-Flash with 12 or 16GB Cards! You Know that's a Pile of BS!</div>
+        <div class="post-meta">@Iory1998 · 2026-12-15</div>
+        <div class="post-stats"><span>❤ 1.9K</span><span>💬 641</span><span class="eng">互动 3.1K</span></div>
+        <a class="post-link" href="https://www.reddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/" target="_blank" rel="noopener">https://www.reddit.com/r/LocalLLaMA/comments/1ylirh7/guys_for_the_love_of_god_stop_advertising_running/</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">Deepseek tier list</div>
+        <div class="post-meta">@No_Clock2390 · 2026-12-15</div>
+        <div class="post-stats"><span>❤ 1.5K</span><span>💬 221</span><span class="eng">互动 1.9K</span></div>
+        <a class="post-link" href="https://www.reddit.com/r/DeepSeek/comments/1yljywu/deepseek_tier_list/" target="_blank" rel="noopener">https://www.reddit.com/r/DeepSeek/comments/1yljywu/deepseek_tier_list/</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">125M tokens for $1 on the latest DeepSeek V4.1 Flash 1214 — up to 150x cheaper on output than the official API</div>
+        <div class="post-meta">@fenrir-ai-inference · 2026-12-18</div>
+        <div class="post-stats"><span>❤ 254</span><span>💬 125</span><span class="eng">互动 504</span></div>
+        <a class="post-link" href="https://www.reddit.com/r/DeepSeek/comments/1ynszqh/125m_tokens_for_1_on_the_latest_deepseek_v41/" target="_blank" rel="noopener">https://www.reddit.com/r/DeepSeek/comments/1ynszqh/125m_tokens_for_1_on_the_latest_deepseek_v41/</a>
+      </div>
+    </div></div><h3 class="sub-h">X (Twitter)</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort.
+
+Now live across Web, App &amp; API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.
+
+V4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.
+
+1/5</div>
+        <div class="post-meta">@deepseek_ai · 2026-12-14</div>
+        <div class="post-stats"><span>👁 6.45M</span><span>❤ 50.4K</span><span>💬 2.6K</span><span>🔁 5.4K</span><span class="eng">互动 74.4K</span></div>
+        <a class="post-link" href="https://x.com/deepseek_ai/status/2132452693746864478" target="_blank" rel="noopener">https://x.com/deepseek_ai/status/2132452693746864478</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">🚀 Introducing DeepInfer, our in-house inference framework, now fully open source!
+
+Powering DeepSeek-V4.1-Flash at scale with high throughput and low latency. We’re sharing our production stack to help the community lower compute costs, reduce energy use, and make AI more affordable.
+
+🔗 https://t.co/JGAik1kgk0
+
+1/4</div>
+        <div class="post-meta">@deepseek_ai · 2026-10-20</div>
+        <div class="post-stats"><span>👁 7.34M</span><span>❤ 44.0K</span><span>💬 1.8K</span><span>🔁 4.9K</span><span class="eng">互动 64.0K</span></div>
+        <a class="post-link" href="https://x.com/deepseek_ai/status/2112476496283775135" target="_blank" rel="noopener">https://x.com/deepseek_ai/status/2112476496283775135</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">🚀 DeepSeek-V4.1-Flash-1017 is here!
+
+Stronger benchmark performance, faster task completion, and shorter outputs than the previous version—a Pareto improvement in performance and cost. Now live on our website, app, and API.
+
+🛠️ Optimized for @DeepSeekHarness, Tencent CodeBuddy, WorkBuddy, and more. Upgrade to DeepSeek Harness v0.2.1-rc.1 or later for the best experience with the new model.
+
+1/4</div>
+        <div class="post-meta">@deepseek_ai · 2026-10-17</div>
+        <div class="post-stats"><span>👁 8.58M</span><span>❤ 37.1K</span><span>💬 1.6K</span><span>🔁 4.1K</span><span class="eng">互动 54.3K</span></div>
+        <a class="post-link" href="https://x.com/deepseek_ai/status/2111375640717033777" target="_blank" rel="noopener">https://x.com/deepseek_ai/status/2111375640717033777</a>
+      </div>
+    </div></div></div>
+
+<div class="section"><h2>高赞评论摘录</h2><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">TikTok</span> @andreklxkq5 · ❤ 94.0K</div>
+  <div class="cmt-text">представляю ярость чат ГПТ если бы он играл с Алисой ии</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">TikTok</span> @nullzeromaxim · ❤ 42.1K</div>
+  <div class="cmt-text">исправлены некоторые проблемы, кстати роллеры это проблема</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">TikTok</span> @_cabancuk_ · ❤ 32.7K</div>
+  <div class="cmt-text">Дипсик это самый кент который всё время рофлит</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Instagram</span> @air.the.beauty.capturer · ❤ 1</div>
+  <div class="cmt-text">🙌</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Instagram</span> @dreamofthemachines · ❤ 1</div>
+  <div class="cmt-text">Cool. I'll make it code a nice presentation about The Tiananmen Square protests😂 👀</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Instagram</span> @preciv_art · ❤ 1</div>
+  <div class="cmt-text">War is open.</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">YouTube</span> @nobody-er6vz · ❤ 565</div>
+  <div class="cmt-text">New AI breakthrough changes EVERYTHING every week bro 😭</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">YouTube</span> @hawkeyes4768 · ❤ 366</div>
+  <div class="cmt-text">1000% i build my own stuff and i ask claude to just swap out the file or take out the meta data or anything i found ,, it then spend my tokens giving me a leacuture on the morals of editing my own app, meanwhile ppl are exploiting claude to do evil stuff wtf</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">YouTube</span> @YoYo-dm3dh · ❤ 313</div>
+  <div class="cmt-text">Anthropic : You're all gonna die!!! 
+
+Meanwhile... Deepseek drops off the best models dollar per pound and just goes back to work.</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Reddit</span> @ComfortableTomato807 · ❤ 1.1K</div>
+  <div class="cmt-text">What you mean? It runs perfectly fine even in CPU with ssd streaming. I will prove it to you when I finish my benchmarks by 2028</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Reddit</span> @suicidaleggroll · ❤ 372</div>
+  <div class="cmt-text">I'd like to implement a rule that any post advertising decode speeds must also give the prefill speed and [quant](/search/?q=LLM+quantization&amp;cId=f4a73ec6-329a-471c-b86f-190412ffe166&amp;iId=eb251014-378b-4a79-b71f-085f3737e006) or it gets deleted. I'm sick of seeing people go on and on about their decode speed, and only after being pressed do they finally admit they get 50 t/s prefill and it's an IQ1XXXXXS that can't even spit out a single sentence without getting stuck in a reasoning loop. I don't care about your decode speed if prefill is &lt;700 tok/s or the quant is smaller than a Q4.</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Reddit</span> @HyperWinX · ❤ 210</div>
+  <div class="cmt-text">Ah yes, six PRO 6000's are worse that 1, 2 or 4</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">X (Twitter)</span> @deepseek_ai · ❤ 8.0K</div>
+  <div class="cmt-text">🌐 Open source, as always.
+
+DeepSeek-V4.1-Flash-1214 is now available on:
+
+🤗 Hugging Face: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+🔹 ModelScope: https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+Happy building! 🐳
+
+5/5</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">X (Twitter)</span> @deepseek_ai · ❤ 4.2K</div>
+  <div class="cmt-text">🔬 Building towards recursive self-improvement
+
+V4.1-Flash-1214 strengthens key capabilities needed for its own training, including kernel development and framework design.
+
+To measure these capabilities, we built two internal benchmarks:
+🔹 Internal-RSI-Infra-Bench covers distributed parallelism &amp; communication, RL infrastructure, agent harness development, fault-tolerant storage, and failure diagnosis &amp; performance troubleshooting in large-scale clusters.
+🔹 Internal-Ascend-Kernel-Bench specifically evaluates the ability to write complex kernels for Ascend 950DT accelerators.
+
+Here's how V4.1-Flash-1214 performs on these self-training tasks.
+
+4/5</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">X (Twitter)</span> @deepseek_ai · ❤ 4.1K</div>
+  <div class="cmt-text">🖥️ Computer Use Agent: Let DeepSeek take the wheel
+
+V4.1-Flash-1214 brings major improvements to long-horizon computer use.
+
+With the right agent framework, permissions and clear instructions, it can read your screen, operate your computer in the background and complete complex tasks for you.
+
+📖 Setup guide: https://t.co/CMMlFmM0Lh
+
+2/5</div>
+</div></div>
+
+<div class="section"><h2>讨论维度拆解</h2><div class="tags"><div class="tag-card"><h4>人群与场景</h4><ul class=""><li>开发者 / 自部署玩家：在 r/LocalLLaMA、YouTube 技术频道讨论本地跑模型、量化、prefill 速度（[reddit] @suicidaleggroll、[youtube] @Devorkan）</li><li>日常 AI 使用者：把 DeepSeek 当免费/低价 ChatGPT 替代品日常使用（[youtube] @StrikerEureka85「daily-driving it」）</li><li>安全/红队从业者：用 DeepSeek API 做 bug bounty 与 red team（[reddit] @injectmee 16 赞）</li><li>俄语区泛娱乐用户：在 TikTok 消费 AI 梗图与模型对战视频（[tiktok] Top 5 全为俄语，单条最高 287.6K 赞）</li><li>科技新闻消费者：在 Instagram 看 AI 快讯搬运（@chatgptricks 2,262 赞）</li></ul></div><div class="tag-card"><h4>功能价值</h4><ul class=""><li>编程与 agent 能力：电脑操作、长程任务、Blender 场景复现（[tiktok] @matthewberman_ai 26K 播放；[x] @deepseek_ai CUA 帖 4,092 赞）</li><li>速度与吞吐：102 tok/s 本地、最快模型且免费（[tiktok] @raymundoojeda1；[reddit] @FastAndSlooow 帖）</li><li>价格：$0.008/M 促销、比官方 API 便宜至 150 倍、Search &amp; Fetch API $0.75/1K 次（[reddit] r/DeepSeek 帖；[x] @deepseek_ai）</li><li>无审查/低拒答：海外用户最常提及的体验差异（[youtube] @albertolgaard 633K 播放；@XXSD-q6y 78 赞）</li><li>本地部署硬件门槛：显存、量化、prefill 速度（[reddit] r/LocalLLaMA 1.9K 赞帖）</li></ul></div><div class="tag-card"><h4>保障价值</h4><ul class=""><li>开源可信度：权重公开、可自托管、可审计（[x] @UnslothAI 1,591 赞；@Elshayib 1,055 赞「You might as well open source the whole lab」）</li><li>数据安全顾虑：是否会向中国服务器回传数据、政府禁用（[reddit]「Is deepseek really that unsafe with data」帖；[instagram] @ai.with.100）</li><li>第三方托管商可信度：是否原样使用官方权重与上下文长度（[reddit] @fenrir-ai-inference 64 赞澄清未量化）</li><li>稳定性/护栏：与 Claude 对比时被提及「护栏虽严但能干活」（[reddit] @TimelyLivingCore 132 赞）</li><li>硬件供应链：华为昇腾 + NVIDIA 混合训练是否影响性能与供应（[youtube] @gelinrefira 187 赞）</li></ul></div><div class="tag-card"><h4>体验价值</h4><ul class=""><li>「鲸鱼」品牌符号与社区亲切感：🐋、Whale is back（[x] @ParamSiddh 1,337 赞）</li><li>极客式浪漫：「comes out of the cave, moggs the whole ai industry and then disappears」（[youtube] @mohit6215 213 赞）</li><li>对闭源巨头的情绪投射：「OpenAI… ended up staying closed. Fucking capitalism.」（[x] @realzecod 3,993 赞）</li><li>中文社区的造梗式追捧：「梁文锋是我兄弟」「梁圣不语，只是一味 flash」（[x] @Abavethesky 1,744 赞、@laputa76557045 1,285 赞）</li><li>俄语区梗文化：Дипсик 被当作总在整活/翻车的角色（[tiktok] 评论「Дипсик это самый кент который всё время рофлит」32.7K 赞）</li></ul></div></div></div>
+
+<div class="section"><h2>核心讨论人群</h2><div class="per-grid"><div class="per-card">
+  <div class="per-name">自部署极客</div>
+  <div class="per-age">25–40 岁，欧美/全球技术社区，r/LocalLLaMA 与 YouTube 技术频道活跃</div>
+  <div class="per-row"><b>需求</b>在自有硬件上跑 DeepSeek，要求真实的显存/量化/吞吐数据</div>
+  <div class="per-row"><b>动机</b>数据自主、可离线、成本可控；对夸大宣传零容忍</div>
+  <div class="per-row"><b>行为</b>先看 Reddit 实测帖和评论区，再决定是否部署；会公开反驳不实跑分</div>
+</div><div class="per-card">
+  <div class="per-name">AI 科技内容消费者</div>
+  <div class="per-age">18–35 岁，YouTube/X 为主，关注每周新模型</div>
+  <div class="per-row"><b>需求</b>快速知道「这次更新强在哪、比 Claude/GPT 便宜多少」</div>
+  <div class="per-row"><b>动机</b>FOMO 与效率焦虑，喜欢看对比与拆解</div>
+  <div class="per-row"><b>行为</b>在发布窗口（12/14–12/18）集中消费测评视频，倾向直接点赞官方开源叙事</div>
+</div><div class="per-card">
+  <div class="per-name">俄语区泛娱乐用户</div>
+  <div class="per-age">16–28 岁，TikTok 为主，关注 AI 梗与游戏挑战</div>
+  <div class="per-row"><b>需求</b>轻松搞笑、有对白戏剧性的 AI 内容</div>
+  <div class="per-row"><b>动机</b>娱乐与社交分享，不关心模型参数</div>
+  <div class="per-row"><b>行为</b>看「ChatGPT vs DeepSeek 玩森林冰火人」这类视频，在评论区玩梗；对产品公告无感</div>
+</div><div class="per-card">
+  <div class="per-name">预算敏感的个人开发者</div>
+  <div class="per-age">20–35 岁，用 API 做副业/自动化或安全测试</div>
+  <div class="per-row"><b>需求</b>低单价、高吞吐的 API，用来跑批量 agent 与长期任务</div>
+  <div class="per-row"><b>动机</b>Claude/ChatGPT 订阅限额不够用、成本太高</div>
+  <div class="per-row"><b>行为</b>比较每百万 token 价格，关注 $0.008/M 类促销与第三方托管商，容忍度较高但会留意数据去向</div>
+</div></div></div>
+
+<div class="section"><h2>分平台情绪与观察</h2><div class="note-row"><span class="pill sm">TikTok</span><span class="sent pos">积极</span><span>声量最大且高度娱乐化：16 条相关帖、5.77M 播放、1.08M 点赞；Top 5 全为俄语梗/娱乐内容，DeepSeek 被拟人化为梗角色。英语技术类内容（@wakemorrow 667K、@raymundoojeda1 87.6K）播放低一个量级但更接近产品讨论。</span></div><div class="note-row"><span class="pill sm">Instagram</span><span class="sent neu">中性/混合</span><span>10 条全为 AI 新闻/搬运账号，点赞量极低（最高 @chatgptricks 2,262，其余 0–27）；仅 19 条评论，含「Deepseek is so behind」「US orders federal agencies to remove…」等负面/政治性留言，样本不足以下结论。</span></div><div class="note-row"><span class="pill sm">YouTube</span><span class="sent pos">积极</span><span>最有信息量：10 条相关视频、1.85M 播放；12/15–12/18 四条测评合计 1.56M。评论主流是赞叹开源、性价比与迭代速度，同时围绕「无审查」「华为昇腾」「本地部署门槛」展开讨论。</span></div><div class="note-row"><span class="pill sm">Reddit</span><span class="sent neu">中性/混合</span><span>技术社区最挑剔：7 条相关帖、4.1K 赞；高赞帖集中在质疑低显存本地跑的营销夸大（1.9K 赞）、与 Claude 订阅制比价（212 赞）、数据安全（75 赞），也有开发者肯定「daily-driving」体验。</span></div><div class="note-row"><span class="pill sm">X (Twitter)</span><span class="sent pos">积极</span><span>官方主导：8 条相关帖中 7 条来自 @deepseek_ai，单帖 6.45M–8.58M 播放；第三方高赞回复以开源赞美与调侃为主（@realzecod 3,993 赞）。独立第三方讨论被搜索索引低估，不宜作舆情结论的唯一依据。</span></div></div>
+
+<div class="meta">
+  生成时间：2026/12/23 19:15:02 ｜ 数据来源：Monid（monid.ai）· TikTok / Instagram / YouTube / Reddit / X 公开数据<br>
+  数据文件：overseas_deepseek_full.json ｜ 声明：评分是基于公开帖子与评论样本的 AI 判断，反映的是样本内信号，不等同于市场规模或销量预测。
+</div>
+</div></body></html>
