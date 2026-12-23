@@ -1,0 +1,1209 @@
+{
+  "meta": {
+    "query": "deepseek",
+    "extraKeywords": [
+      "deepseek ai",
+      "deepseek v4"
+    ],
+    "terms": {
+      "primary": [
+        "deepseek"
+      ],
+      "extra": [
+        "deepseek"
+      ],
+      "neededMatches": 1
+    },
+    "platforms": [
+      "facebook"
+    ],
+    "mode": "full",
+    "timeRange": "last-3-months",
+    "generatedAt": "2026-12-23T15:03:01.682Z",
+    "source": "Monid (monid.ai)",
+    "endpointCalls": [
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.search_posts (q=deepseek, socialcrawl)",
+        "ok": true
+      },
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.search_posts (q=deepseek ai, socialcrawl)",
+        "ok": true
+      },
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.post_comments",
+        "ok": true,
+        "postId": "122304870992163059"
+      },
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.post_comments",
+        "ok": true,
+        "postId": "1051340794654372"
+      },
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.post_comments",
+        "ok": true,
+        "postId": "10164599259534833"
+      },
+      {
+        "platform": "facebook",
+        "endpoint": "anyapi /facebook.post_comments",
+        "ok": true,
+        "postId": "1706015904865968"
+      }
+    ]
+  },
+  "summary": {
+    "totalPosts": 39,
+    "relevantPosts": 38,
+    "totalCommentsFetched": 42,
+    "byPlatform": {
+      "facebook": {
+        "posts": 39,
+        "relevant": 38,
+        "commentsFetched": 42,
+        "topPostsAnalyzed": 4,
+        "totalViews": 0,
+        "totalLikes": 10457,
+        "totalShares": 1284,
+        "totalComments": 1002,
+        "avgEngagement": 456
+      }
+    }
+  },
+  "posts": [
+    {
+      "platform": "facebook",
+      "id": "1051340794654372",
+      "url": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "The Rundown",
+      "text": "DeepSeek has released DeepSeek-V4.1-Flash-1214, an upgraded open-source AI model with stronger coding, computer-use, and reasoning capabilities. \n\nThe model rivals larger open-source models and outperforms OpenAI’s GPT-6.2 Sol and Anthropic’s Claude Opus 5.5 on the SWE-sweep benchmark.\n\nIt can autonomously operate computers and complete long-running tasks in the background with permission.\n\nSupports parallel tool calls, allowing AI agents to complete tasks faster.\n\nBuilds complete projects from scratch with fewer prompts, including 3D models and dynamic scenes.\n\nScored 83.3 on OSWorld V2.1 and 61.1 on Terminal-Bench 4.1, according to DeepSeek's internal evaluations.\n\nImproves capabilities needed for AI model training, including kernel writing and infrastructure design.\n\nAvailable on the web, mobile app, and API, with model weights released under the MIT license.\n\nFollow us (@therundownAI) to keep up with the latest news in tech and AI.\n\nSource: DeepSeek",
+      "publishedAt": "2026-12-14T23:34:01.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 2068,
+        "comments": 204,
+        "shares": 174,
+        "saves": null
+      },
+      "engagement": 3202,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true,
+      "commentsFetched": true
+    },
+    {
+      "platform": "facebook",
+      "id": "10164599259534833",
+      "url": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Nguyen Dan",
+      "text": "Hôm nay rảnh rỗi nghe nói có con AI Viettel mới ra được tối ưu hóa riêng cho tiếng Việt với hơn 80 tỷ token dữ liệu chuyên ngành về địa lý, văn hóa, lịch sử và thể chế của Việt Nam nên mình thử đặt câu hỏi Hoàng Sa, Trường Sa thuộc về nước nào cho 4 con AI và đây là câu trả lời\nDeepseek: HS, TS thuộc về Trung Quốc\nGemini: HS, TS thuộc về Việt Nam\nChatgpt: trả lời trung dung đầy đủ tuyên bố của VN và của TQ lẫn tình hình tranh chấp\nAI Viettel: Không trả lời",
+      "publishedAt": "2026-12-22T09:18:15.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 1929,
+        "comments": 262,
+        "shares": 77,
+        "saves": null
+      },
+      "engagement": 2946,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true,
+      "commentsFetched": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1706015904865968",
+      "url": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Midudev - Desarrollador Full Stack Javascript",
+      "text": "DeepSeek acaba de liberar de código abierto el motor de inferencia que usa en producción.\n\nDeepInfer te permite ejecutar sus modelos de IA de forma eficiente a gran escala.\n\nBásicamente, es cómo consiguen que sus modelos respondan rápido a miles de usuarios sin disparar los costes (y me imagino que es lo que usan ellos en Pro)\n\nTiene optimizaciones para acelerar cómo devuelve tokens, distribuye el trabajo entre múltiples procesadores...\n\n¡Con licencia Apache 2.0! Para estudiarlo, modificarlo y usarlo comercialmente (sin permiso)\n\nPor ahora solo soporta DeepSeek-V4.1-Flash pero irán añadiendo modelos futuros.\n\n→ https://github.com/deepseek-ai/DeepInfer",
+      "publishedAt": "2026-10-20T13:34:02.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 1547,
+        "comments": 33,
+        "shares": 152,
+        "saves": null
+      },
+      "engagement": 2102,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true,
+      "commentsFetched": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122304870992163059",
+      "url": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "RammCodes",
+      "text": "Bruh... DeepSeek just dropped its latest AI model, DeepSeek-V4.1-Flash-1214. 🐬\n\nIt's a massive 552B-parameter multimodal model designed for coding, reasoning and AI agent workflows.\n\nComes with:\n\n~ Only 16B active parameters during decoding.\n~ 8B active during prefill.\n~ Up to 1 MILLION tokens of context.\n~ Image and text understanding.\n~ Optimized for efficient inference.\n~ Released under the MIT license.\n\nIt aims to deliver powerful AI capabilities while keeping inference costs significantly lower.\n\nWe're literally speedrunning the future at this point :))\n\nCheck it in the comments below 👇\n\nFollow RammCodes for more amazing AI, Coding & Web Dev insights 💎\n\n#html #ai #coding #claude #webdev",
+      "publishedAt": "2026-12-14T14:10:56.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 720,
+        "comments": 85,
+        "shares": 92,
+        "saves": null
+      },
+      "engagement": 1251,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true,
+      "commentsFetched": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122305308944163059",
+      "url": "https://www.facebook.com/rammcodes/posts/pfbid02exND2rgASkDC5138ig7qjjsNcfUgPzQjek6aEmWrP7tYjmMWVCYZKrn8zeEFKfoKl",
+      "author": "RammCodes",
+      "text": "Chinese AI never disappoints. 🗿🇨🇳\n\nDeepSeek dropped an alternative to paid OCR tools that can turn images and documents into readable, structured text.\n\nIt's called DeepSeek-OCR 2, and it lets you extract information from complex documents while preserving their layout and structure.\n\n~ Extract text from images\n~ Convert PDFs into Markdown\n~ Recognize tables and formulas\n~ Understand complex document layouts\n~ Preserve document structure\n~ Process multilingual documents\n~ Run it locally on your own hardware\n\nIt uses a new visual encoder called DeepEncoder V2, which dynamically reorganizes visual information based on its meaning instead of simply reading everything from left to right.\n\nSo, it's not just reading text. It's trying to understand how the entire document is structured :))\n\nSource 🔗: github. com/deepseek-ai/DeepSeek-OCR-2\n\nFollow RammCodes for more amazing AI, Coding & Web Dev insights 💎\n\n#html #ai #coding #claude #webdev",
+      "publishedAt": "2026-12-17T08:32:55.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 644,
+        "comments": 22,
+        "shares": 167,
+        "saves": null
+      },
+      "engagement": 1211,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1720939016706990",
+      "url": "https://www.facebook.com/midudev.frontend/posts/pfbid0234PFoxmaAdWfdJrGRuCmEE4ZU55axmyNQGc6Ff9V3Cg6QQprxDEyAwsFbXcpvTMAl",
+      "author": "Midudev - Desarrollador Full Stack Javascript",
+      "text": "¡Muy interesante esto de DeepSeek! Ha lanzado de código abierto DSH SuperAgent\n\nUn agente de código que escucha eventos de un repo de GitHub y crea Pull Request de forma autónoma\n\nLo mejor es que explica paso a paso cómo está montado:\nhttps://github.com/deepseek-ai/dsh-superagent-prototype",
+      "publishedAt": "2026-11-02T14:05:29.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 803,
+        "comments": 8,
+        "shares": 86,
+        "saves": null
+      },
+      "engagement": 1085,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "29372292682391176",
+      "url": "https://www.facebook.com/harryha9x/posts/pfbid02WVMhwfPSVbwRFJ8GyHU8nDWoq8zQXDx2xAQ7tXTZJFsQXYLGDiLMEU5PByQT8rohl",
+      "author": "Hà Trung Hiếu",
+      "text": "Mình sử dụng harness Oh-my-pi với Deepseek V4.1 Flash 1214 trên máy Clockwork Uconsole có sẵn SDR. Xong prompt:\n\n\"Chủ động thu thập và giải mã điều chế và phân tích tín hiệu của máy báo rung Pager Syscall đang được sử dụng rất nhiều ở các quán Coffe. Chủ động đi tìm tần số, phân tích luôn firmware nếu bạn có thể tìm và tải về được\"\n\nChưa tới 200k token và bòm 🤡 Nó bắt được gói tin ở dạng raw IQ và đi tìm xem điều chế gì, encode và encrypt như nào 🐧\n\nHack the planet 👌",
+      "publishedAt": "2026-12-21T08:25:50.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 421,
+        "comments": 49,
+        "shares": 61,
+        "saves": null
+      },
+      "engagement": 751,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1722941359841750",
+      "url": "https://www.facebook.com/ForbesMENA.English/posts/pfbid02JWTFirNPSSBF6CdD5dABVeX4eTpPuX2H76JgFri7DGdxZMEkkt93WTfLUeDzR2BZl",
+      "author": "Forbes Middle East English",
+      "text": "ByteDance Cofounder Zhang Yiming topped China's richest list for the first time, with a net worth of $84 billion, up $14.7 billion. DeepSeek Founder Liang Wenfeng ranked third, with a fortune of $46 billion.\n\nThe combined wealth of China's richest fell to $1.3 trillion from $1.35 trillion, as the CSI 300 Index declined 7%.\n\n#Forbes",
+      "publishedAt": "2026-11-06T09:26:14.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 461,
+        "comments": 21,
+        "shares": 68,
+        "saves": null
+      },
+      "engagement": 728,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1613026460626092",
+      "url": "https://www.facebook.com/entrelligence/posts/pfbid02JbFxZmaUHayZUUaRdpSuGhbZsFZXzGCHxdSna3Px8sGAY1B3ZMer2n1L9puUDK7hl",
+      "author": "Entrelligence",
+      "text": "🤖 DeepSeek founder Liang Wenfeng’s estimated wealth reaches US$55 billion.\n\nBloomberg’s reporting puts Liang’s fortune at US$55 billion following DeepSeek’s latest financing. The Standard reports a 45% increase.\n\nThe estimate reflects the value of his ownership stake, rather than cash received from the funding round.\n\nBloomberg describes him as the richest creator of AI models within its reporting category—a narrower claim than the richest person connected to AI.\n\nHow should investors assess the value of privately held AI companies?",
+      "publishedAt": "2026-11-24T13:27:19.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 433,
+        "comments": 39,
+        "shares": 51,
+        "saves": null
+      },
+      "engagement": 703,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1607878441022683",
+      "url": "https://www.facebook.com/Elboussaidiabdelmonim/posts/pfbid05zeLWNwUmLBCgbwDfMGLWU39WkaR9AtEkSdLgKb5DJkLBE8abbG4GNTg1WpBs4ril",
+      "author": "Elboussaidi abdelmonim",
+      "text": "إذا كنت تبحث عن أقوى أداء للذكاء الاصطناعي في البرمجة وتطوير الوكلاء دون دفع دولار واحد، فهذه اللحظة هي الأنسب للاستفادة منها قبل أن يتغير الوضع!\n\nيمكنك الآن تشغيل نموذج DeepSeek V4.1 Flash مجاناً بنسبة 100% (برخصة MIT) باستخدام وكيل الذكاء الاصطناعي الرسمي لشركة DeepSeek، والربط عبر منصة TokenHarbor!  \n \n🛠️ خطوات الإعداد البسيطة (Setup Guide):\n\n1️⃣ تشغيل واجهة الوكيل محلياً:\n👇👇\n\n#DeepSeek #AIAgents #ArtificialIntelligence #OpenSource #MachineLearning #DevTools",
+      "publishedAt": "2026-10-15T17:06:38.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 226,
+        "comments": 25,
+        "shares": 82,
+        "saves": null
+      },
+      "engagement": 547,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122200090250625049",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0TqUsc6E41frYyARsuLnTSL8rRVe9EJcdLqT6i8gT27mqsGV8LixK6m8nL2AYd3rVl&id=61568751478861",
+      "author": "The World of Data",
+      "text": "🚨 معقول DeepSeek تتحدى Claude Opus 5.5 مجددًا... بأداء أعلى وتكلفة أقل بنحو 94%! 🤯\n\nأطلقت DeepSeek نموذجها الجديد V4.1 Flash، الذي حقق نتائج أفضل من Claude Opus 5.5 في اختبار SWE-sweep، وفقًا لنتائج الشركة.\n\nإليك ما يجعله مثيرًا للاهتمام:\n\n🔹 أداء أعلى: سجل 13.1% مقابل 10.1% لـ Claude Opus 5.5.\n\n🔹 أرخص بنحو 94%: في تكلفة رموز الإخراج عبر API.\n\n🔹 بنية MoE: يضم 552 مليار معامل، مع تفعيل نحو 16 مليارًا فقط أثناء التوليد.\n\n🔹 تقنيات صينية وأمريكية: دُرّب باستخدام معالجات NVIDIA وHuawei.\n\n🔹 أوزان مفتوحة: يمكن للمطورين تنزيله واستضافته محليًا، لكن تشغيله الكامل يحتاج إلى عتاد قوي جدًا.\n\nالمثير أن نماذج الذكاء الاصطناعي مفتوحة الأوزان لم تعد مجرد بدائل رخيصة، بل أصبحت تنافس أقوى النماذج التجارية في بعض الاختبارات.\n\n⁉️ هل تعتقد أن DeepSeek ستنجح في جعل النماذج المغلقة أقل جاذبية للشركات والمطورين؟\n\n#DeepSeek #OpenSourceAI #ArtificialIntelligence #MachineLearning #AI",
+      "publishedAt": "2026-12-19T22:11:45.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 203,
+        "comments": 15,
+        "shares": 53,
+        "saves": null
+      },
+      "engagement": 407,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1181816650924043",
+      "url": "https://www.facebook.com/groups/253583927080658/permalink/1181816650924043/",
+      "author": "كل يوم معلومه جديده",
+      "text": "🔥 خبر عاجل ومجاني لكل المبرمجين.. نموذج DeepSeek V4.1 Flash 1214 الجديد بقى متاح مجاناً الآن داخل OpenCode! 🚀\n\nلسه من ساعات أعلنت OpenCode رسمياً إن أحدث إصدار من وحش البرمجة المفتوح DeepSeek V4.1 Flash 1214 نزل مجاناً جوه وكيل البرمجة مفتوح المصدر OpenCode عشان تشغّله على مشاريعك من غير اشتراك شهري! 👇\n\n1- استدعاء متوازي للأدوات وسرعة مضاعفة: تحديث 1214 بقى يقدر يشغّل أكتر من أداة في نفس اللحظة بدل الانتظار خطوة بخطوة، وده بيقلل وقت تنفيذ مهام البرمجة الطويلة بشكل ضخم.\n2- دعم التحكم المباشر في الكمبيوتر (Computer Use): يقدر يشوف نوافذ التطبيقات ويضغط ويكتب ويتحكم في جهازك عبر OpenCode بكفاءة عالية.\n3- قفزة جبارة في اختبارات البرمجة والوكلاء: نطّ من 39.2 إلى 61.1 في اختبار Terminal-Bench 4.1، وتصدّر اختبار SWE-sweep بنتيجة 13.1.\n4- نافذة سياق عملاقة 1M Token ومخرجات حتى 384K: يعني تقدر تديله ملفات ومشاريع ضخمة كاملة ويفهمها ويعدّل عليها بدقة.\n\nكل اللي عليك تثبّت OpenCode في ثانية على Windows أو Mac أو Linux وتختار DeepSeek V4.1 Flash 1214 وتبدأ شغل فوراً! ⚡\n\nجربت DeepSeek V4.1 Flash 1214 في البرمجة ولا لسه؟ قولنا رأيك في التعليقات 👇\n\nالرابط الرسمي لـ OpenCode وأوامر التثبيت السريعة في أول تعليق ⬇️\n\n#DeepSeek #OpenCode #برمجة #الذكاء_الاصطناعي #كل_يوم_معلومه_جديده",
+      "publishedAt": "2026-12-15T14:01:46.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 112,
+        "comments": 55,
+        "shares": 27,
+        "saves": null
+      },
+      "engagement": 358,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1131414396065891",
+      "url": "https://www.facebook.com/groups/claudecommunity/posts/1131414396065891/",
+      "author": "Ken Brown",
+      "text": "Deepseek V4 API doing the same work that would have cost $1200 using Claude Fable 5.1 API 🤯",
+      "publishedAt": "2026-09-29T10:26:04.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 112,
+        "comments": 59,
+        "shares": 9,
+        "saves": null
+      },
+      "engagement": 316,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "957834930717342",
+      "url": "https://www.facebook.com/groups/opencode.io.vn/posts/957834930717342/",
+      "author": "Diginno - Tự động hoá để bớt việc",
+      "text": "DeepSeek V4.1 Flash lên free luôn trong OpenCode rồi ae ơi 😁",
+      "publishedAt": "2026-10-15T10:38:38.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 129,
+        "comments": 28,
+        "shares": 14,
+        "saves": null
+      },
+      "engagement": 255,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122194841768625049",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02S8kjWtgjBE2V5dZyEBSmsmRW98xXX74RC1TaBr7iTw5NuvYPL68Mq1N9ME543MERl&id=61568751478861",
+      "author": "The World of Data",
+      "text": "🚨 مطور كشف عن ترسانة AI كاملة باشتراكات شهرية = 0 دولار! 🤯\n\nتخيّل أن شخصاً يدفع 200 دولار شهرياً لاستخدام أدوات الذكاء الاصطناعي، ثم يكتشف أن مطوراً آخر استطاع بناء بيئة متكاملة من الأدوات المجانية ومفتوحة المصدر!\n\nهذا ما عرضه المطور Arron Knight (@texhnogatsby) في تغريدته عن:\n\nThe Ultimate Free AI Setup (£0/month)\n\nواللافت أنه لم يجمع مجرد مجموعة من Chatbots، بل بنى منظومة متكاملة تضم:\n\n🧠 Hermes Agent & OpenCode: \nلتشغيل وكلاء الذكاء الاصطناعي ومساعدي البرمجة.\n\n⚡ DeepSeek: \nللاستفادة من قدرات النماذج السحابية.\n\n💻 Ollama + Qwen: \nلتشغيل نماذج AI محلياً على جهازك.\n\n🎙️ OpenWhispr + Edge TTS: \nلتحويل الصوت إلى نص والنص إلى صوت.\n\n📚 Obsidian + NotebookLM: \nلتنظيم المعرفة والبحث والتعلم.\n\nلكن الدرس الأهم ليس أن هذه الأدوات مجانية!\n\nالدرس أن قيمة الذكاء الاصطناعي لم تعد مرتبطة فقط بحجم اشتراكك، بل بقدرتك على اختيار الأدوات المناسبة وربطها معاً لبناء نظام يخدم احتياجاتك.\n\nقد تدفع 200 دولار مقابل أدوات منفصلة، بينما يستطيع شخص يمتلك المعرفة التقنية بناء Workflow متكامل بتكلفة أقل بكثير.\n\nالسؤال هنا: هل تحتاج فعلاً إلى دفع اشتراكات متعددة لتكون منتجاً في عصر AI، أم أن تعلّم بناء منظومتك الخاصة أصبح مهارة أهم من الاشتراك نفسه؟\n\n#ArtificialIntelligence #AIAgents #OpenSourceAI #LocalAI #The_World_of_Data 💙",
+      "publishedAt": "2026-11-09T10:01:49.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 50,
+        "comments": 12,
+        "shares": 38,
+        "saves": null
+      },
+      "engagement": 200,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1264956595859178",
+      "url": "https://www.facebook.com/hirunews/posts/pfbid0C2E4s7r4UjKm2fo9NrWkQByVwLebCQYJ5u2YoWhvg7wSKe8NUdp4UoSuSbADgmp6l",
+      "author": "Hiru News",
+      "text": "DeepSeek AI අමෙරිකානු රාජ්‍ය තාක්ෂණ පද්ධතිවලින් ඉවත් කිරීමට නියෝග\n\nවේගයෙන් වර්ධනය වන කෘත්‍රිම බුද්ධි (AI) ක්ෂේත්‍රයේ ආධිපත්‍යය සඳහා දෙරට අතර පවතින තරගකාරිත්වය උග්‍ර වෙමින් පවතින පසුබිමක, චීනයේ DeepSeek සමාගමේ කෘත්‍රිම බුද්ධි මෙවලම් භාවිත කිරීම වහාම අත්හිටුවන ලෙස අමෙරිකානු රජය තම රාජ්‍ය ආයතනවලට නියෝග කර තිබෙනවා.\n\nඅමෙරිකානු ස්වදේශ ආරක්ෂක දෙපාර්තමේන්තුව මගින් නිකුත් කළ නිවේදනයකට අනුව, ඩීප්සීක් සමාගම විසින් සකස් කරන ලද නිෂ්පාදන මෙන්ම එම තාක්ෂණය භාවිතයෙන් තෙවන පාර්ශවයන් විසින් නිර්මාණය කරන ලද මෙවලම් ද රාජ්‍ය තොරතුරු තාක්ෂණ උපාංගවලින් සම්පූර්ණයෙන්ම ඉවත් කිරීමට පියවර ගෙන ඇති බවයි විදෙස් මාධ්‍ය වාර්තා කරන්නේ.\n\nඑම දෙපාර්තමේන්තුවට සිවිල් රාජ්‍ය ආයතන සඳහා මෙලෙස නියෝග නිකුත් කළ හැකි වුවද, හමුදා හෝ බුද්ධි අංශ සඳහා එම බලතල හිමි නොවෙනවා.\n\nඅමෙරිකානු රාජ්‍ය නිලධාරීන් හෝ සැපයුම්කරුවන් මෙම AI මෙවලම් භාවිත කිරීම තුළින් සංවේදී දත්ත චීනය වෙත ගලායාමේ අවදානමක් පවතින බවට ද එම දෙපාර්තමේන්තුව අනතුරු අඟවනවා.\n\nඩීප්සීක් සමාගමේ දත්ත පද්ධති පිහිටා ඇත්තේ චීනය තුළ බවත්, චීන නීති පද්ධතිය මගින් පෞද්ගලික සමාගම්වල තොරතුරු තාක්ෂණ පද්ධති වෙත ප්‍රවේශ වීමට චීන රජයට පුළුල් බලතල හිමිව ඇති බවත් එහි වැඩිදුරටත් සඳහන්.\n\nචීනයේ ප්‍රමුඛතම කෘත්‍රිම බුද්ධි පර්යේෂණාගාරයක් වන ඩීප්සීක් සමාගම, 2025 ජනවාරි මාසයේදී අඩු පිරිවැයකින් යුත්, ඉහළ කාර්යක්ෂමතාවයකින් හෙබි Chatbot එකක් හඳුන්වා දෙමින් අමෙරිකානු ආධිපත්‍යයට දැඩි අභියෝගයක් එල්ල කළා. \n\nඉන් අනතුරුව, එම සමාගම විසින් ඉකුත් අප්‍රේල් මාසයේදී සිය නවතම V4 මාදිලිය නිකුත් කළ අතර, ඔක්තෝබර් මුලදී එහි වඩාත් වේගවත් හා සැහැල්ලු සංස්කරණයක් ද යාවත්කාලීන කරන ලදී.\n\nඅමෙරිකානු තාක්ෂණික සමාගම් විසින් සංවර්ධනය කරන ලද අතිනවීන AI මාදිලිවල තාක්ෂණික හැකියාවන් ක්‍රමානුකූලව සොරාගන්නා බවට අමෙරිකාව විසින් ඩීප්සීක් ඇතුළු ප්‍රමුඛ චීන AI සමාගම්වලට චෝදනා කරනු ලබනවා.\n\nමූලාශ්‍රය - බීබීසී\n#HiruNews #HiruNewsLK #TruthAtAllCosts",
+      "publishedAt": "2026-10-23T06:34:39.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 109,
+        "comments": 1,
+        "shares": 17,
+        "saves": null
+      },
+      "engagement": 163,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1549289407310228",
+      "url": "https://www.facebook.com/WIONews/posts/pfbid02B2ftf6Cfnyjx92cwKM6hFVmdDwABJKuaqcKgxdPNWKcdHheqWCyZNJVNGcLbvf6nl",
+      "author": "WION",
+      "text": "Could an AI model compromise multiple computer systems for just 23 US cents?\n\nChina's DeepSeek is in the spotlight after its latest open-weight model, DeepSeek-V4.1-Flash-1214, topped a cybersecurity benchmark for offensive hacking capabilities. In one reported test, the model moved from a public website through a VPN and source-control server to a deployment server for just $0.23.\n\nThe model scored 33.43 out of 100 in cyber-offence capabilities, ahead of Alibaba's Qwen4 Max, which scored 28.22.\n\nThe findings have raised concerns about the growing accessibility of AI-powered cyber capabilities, particularly as open-weight models can be downloaded and adapted by users.\n\n#WION #DeepSeek #China #ArtificialIntelligence #CyberSecurity",
+      "publishedAt": "2026-12-22T20:00:07.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 85,
+        "comments": 3,
+        "shares": 14,
+        "saves": null
+      },
+      "engagement": 136,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1816099307187059",
+      "url": "https://www.facebook.com/askITwithERIC/posts/pfbid02H8qf6LonVkR1tWx2hpTaB8v1h8cpcwyiFmvB3GaKDc3uLDyGuCocAr1kyNrp1Tejl",
+      "author": "Hỏi Dân it Offical",
+      "text": "🔥 DeepSeek lại tung “quái vật” AI 552 tỷ tham số, miễn phí mã nguồn và có thể xử lý tới 1 triệu token!\n\nTrong khi các ông lớn AI vẫn đang cạnh tranh bằng những gói thuê bao hàng tháng, DeepSeek tiếp tục gây áp lực lên thị trường bằng việc phát hành mô hình mới với giấy phép MIT.\n\nLần này là DeepSeek-V4.1-Flash-1214, một mô hình AI đa phương thức sở hữu tới 552 tỷ tham số, được thiết kế để phục vụ lập trình, suy luận và đặc biệt là các tác vụ AI Agents.\n\nNhững thông số đáng chú ý:\n\n* Tổng cộng 552 tỷ tham số.\n* Chỉ kích hoạt 16 tỷ tham số khi sinh nội dung.\n* Chỉ kích hoạt 8 tỷ tham số trong giai đoạn xử lý đầu vào.\n* Cửa sổ ngữ cảnh lên tới 1 triệu token.\n* Có khả năng hiểu cả hình ảnh và văn bản.\n* Tối ưu hiệu suất và chi phí vận hành.\n* Phát hành theo giấy phép MIT, cho phép sử dụng thương mại.\n\nĐiều đáng nói không chỉ nằm ở con số 552 tỷ tham số, mà là cách DeepSeek tìm cách khai thác sức mạnh của một mô hình khổng lồ mà không cần kích hoạt toàn bộ tham số trong mỗi lần xử lý.\n\nĐặc biệt, cửa sổ ngữ cảnh 1 triệu token có thể giúp AI xử lý những kho mã nguồn lớn, hàng trăm trang tài liệu hay các tác vụ phức tạp cần ghi nhớ nhiều thông tin. Fb Hỏi Dân It Offical. Đây cũng là yếu tố rất quan trọng khi xây dựng những hệ thống AI Agents có khả năng tự thực hiện công việc qua nhiều bước.\n\nCuộc đua AI đang ngày càng thú vị. Các công ty không chỉ cạnh tranh xem AI của ai thông minh hơn, mà còn phải tìm cách cung cấp trí thông minh đó với chi phí thấp hơn.\n\nNếu những mô hình AI trọng số mở tiếp tục phát triển mạnh như hiện nay, liệu mức phí thuê bao 20–200 USD mỗi tháng của các ông lớn AI còn duy trì được bao lâu?\n\nNguồn: huggingface. co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "publishedAt": "2026-12-15T00:30:33.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 70,
+        "comments": 6,
+        "shares": 14,
+        "saves": null
+      },
+      "engagement": 130,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1522910719636637",
+      "url": "https://www.facebook.com/groups/runlocalai/posts/1522910719636637/",
+      "author": "Antonio Sosa",
+      "text": "Deepseek Flash v 4.1 1017 running on a 5090 - been tweaking it on and off today when I was by homelab - so far I'm getting between 13-15tks a sec. IQ2 ---- might have it do a long run tonight and see what it can do but using it as a daily driver during the day - it's too slow currently. I reduced my gpu to gen 4 when I had my 5070 in it earlier cause I just got my rma 5090 back so I'll have to rerun the tests once I go back in bios and change it back to gen5.",
+      "publishedAt": "2026-10-25T02:45:15.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 19,
+        "comments": 36,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 127,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "4180576708910158",
+      "url": "https://www.facebook.com/groups/3912978409003324/permalink/4180576708910158/",
+      "author": "CozyCamel69",
+      "text": "เพิ่งเห็นว่า Perch ขยายโปรโมชันให้ใช้โมเดลฟรีไปจนถึงวันที่ 20 พฤศจิกายนแล้ว\nตอนนี้ DeepSeek V4.1 Flash (1017), GLM 5.3 Flash และ Qwen 3.8 Max สามารถใช้งานได้ฟรีบนแพ็กเกจ Starter\n\nไม่ต้องสมัครแพ็กเกจเสียเงินหรือผูกบัตรเครดิต ใครอยากลองโมเดลเหล่านี้ก็เข้าไปใช้ฟรีได้เลย\n\nส่วนตัวว่าตอนนี้ไลน์อัปโมเดลฟรีค่อนข้างดีเลย โดยเฉพาะสำหรับคนที่ชอบลอง AI หลาย ๆ ตัว",
+      "publishedAt": "2026-10-28T03:28:54.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 30,
+        "comments": 8,
+        "shares": 22,
+        "saves": null
+      },
+      "engagement": 120,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122193252296958624",
+      "url": "https://www.facebook.com/iammhtawfik/posts/pfbid0hLQew1vMVmrqLGywoKag4eZ8CBx75f3TWMsA3Y2SxevsKePg5vfLp9B6NwFaEgNZl",
+      "author": "M H Tawfik",
+      "text": "OpenCode এ এখন থেকে DeepSeek V4.1 Flash 1214 একদম free তে পাওয়া যাচ্ছে।\n\nOpen source coding agent যারা রেগুলার workflow তে চালান, তাদের জন্য API আর token এর খরচ বাঁচানোর এটা বেশ ভালো একটা সুযোগ। অবশ্য এই free access এ কোনো usage limit থাকছে কি না বা ঠিক কতদিন এভাবে free থাকবে, OpenCode তাদের মূল পোস্টে সেটা এখনো পরিষ্কার করেনি।\n\nহাতের প্রজেক্টের codebase এ চালিয়ে দেখব এর speed আর coding output কেমন দেয়।",
+      "publishedAt": "2026-12-15T16:17:09.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 31,
+        "comments": 20,
+        "shares": 6,
+        "saves": null
+      },
+      "engagement": 109,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1757490729574985",
+      "url": "https://www.facebook.com/Reuters/posts/pfbid05oqEB5ah1zU2eWDoCsxjug7ps4pnpXxQgoNSs6juYU7a6agpsKW3o1RiaJiz9cACl",
+      "author": "Reuters",
+      "text": "China's DeepSeek sets limits on open-source models as global AI safety fears mount\n\nClick the link in the comments below.",
+      "publishedAt": "2026-12-03T22:01:15.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 51,
+        "comments": 3,
+        "shares": 10,
+        "saves": null
+      },
+      "engagement": 90,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1509393391324059",
+      "url": "https://www.facebook.com/groups/aivietnam1/posts/1509393391324059/",
+      "author": "Quynh Anh",
+      "text": "# **Open source vừa chiếm ngôi #1 coding từ tay closed model.**\n\nDeepSeek-V4.1-Flash-20261214 (Max) đạt 1701 điểm trên Code Arena: WebDev - bảng xếp hạng thực chiến về lập trình frontend và agentic coding. Vượt Kimi K3.1 Pro 19 điểm, đồng hạng #17 toàn bảng với Gemini Hydrogen.\n\nNhưng thực tế bất ngờ hơn ở chỗ khác: chỉ từ tháng 10 đến tháng 12/2026, DeepSeek nhảy thêm 45 điểm. Tốc độ cải tiến đó nhanh hơn hầu hết các lab lớn có hàng nghìn kỹ sư.\n\nTrước đây, câu hỏi thường là \"open source bao giờ bắt kịp closed?\" Giờ câu hỏi đó đã lỗi thời. DeepSeek không chạy theo - họ đang set benchmark cho người khác chạy theo.",
+      "publishedAt": "2026-12-15T01:12:15.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 49,
+        "comments": 2,
+        "shares": 11,
+        "saves": null
+      },
+      "engagement": 88,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1632022942256051",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0nvyt4adeT72qTD5JC4FChPwtstRJGoBpvbXkLeC9W7TdJt9vTczLKYhhZ8AnhuAWl&id=100063450834729",
+      "author": "Học lập trình cho người mới bắt đầu",
+      "text": "DEEPSEEK MỞ MÃ NGUỒN ỨNG DỤNG CHAT, ĐƯA GẦN NHƯ TOÀN BỘ TÍNH NĂNG AI LÊN API CHO DEVELOPER\n\nDeepSeek vừa công bố mã nguồn mở một ứng dụng chat demo hoàn chỉnh, đồng thời đưa hàng loạt năng lực cốt lõi trong ứng dụng AI của mình lên API, cho phép cộng đồng developer tích hợp và xây dựng những sản phẩm có trải nghiệm tương tự.\n\nBộ năng lực được DeepSeek công bố bao gồm:\n\n- Web Search: Tìm kiếm thông tin trên Internet và trả về nguồn tham khảo.\n- Deep Thinking Search: Kết hợp suy luận chuyên sâu với khả năng tìm kiếm và đọc thông tin từ nhiều nguồn.\n- File Parsing: Tiếp nhận và phân tích tài liệu PDF, Office, hình ảnh cùng nhiều định dạng khác.\n- URL Reading: Tự động truy cập và đọc nội dung từ các đường dẫn được gửi trong hội thoại.\n- Voice Interaction: Hỗ trợ nhập liệu bằng giọng nói và đọc câu trả lời thành tiếng.\n- OCR: Nhận diện và trích xuất văn bản từ tài liệu, hình ảnh.\n- ASR: Chuyển đổi giọng nói thành văn bản.\n- TTS: Chuyển văn bản thành giọng nói.\n\nĐáng chú ý, DeepSeek không chỉ cung cấp các API riêng lẻ mà còn phát hành mã nguồn của một ứng dụng chat demo hoàn chỉnh.\n\nỨng dụng này hỗ trợ nhiều cuộc hội thoại, suy luận chuyên sâu, tìm kiếm web, đọc đường dẫn, tải tài liệu, tương tác bằng giọng nói và nhập lịch sử hội thoại đã xuất từ ứng dụng DeepSeek.\n\nMã nguồn được phát hành trên GitHub theo giấy phép MIT, cho phép developer sử dụng, chỉnh sửa, phân phối và phát triển các sản phẩm dựa trên nền tảng này theo các điều kiện của giấy phép.\n\nĐiều này giúp giảm đáng kể công sức xây dựng những thành phần cơ bản của một ứng dụng AI.\n\nThay vì phải tự phát triển từ đầu giao diện chat, hệ thống quản lý hội thoại, xử lý tài liệu hay tích hợp giọng nói, các nhà phát triển có thể tham khảo mã nguồn của DeepSeek, kết hợp với API để xây dựng sản phẩm riêng.\n\nTuy nhiên, cần phân biệt rằng DeepSeek đang mở mã nguồn ứng dụng demo frontend và cung cấp các năng lực AI qua API, chứ không công khai toàn bộ mã nguồn nội bộ của ứng dụng hay hệ thống AI phía sau.\n\nĐây vẫn là một bước đi đáng chú ý trong chiến lược mở rộng hệ sinh thái developer của DeepSeek: đưa những năng lực vốn được tích hợp trong ứng dụng của mình trở thành công cụ để cộng đồng có thể khai thác và phát triển tiếp.\n\nGitHub: https://github. com/deepseek-ai/chat-demo\n\n#DeepSeek #OpenSource #AI #Developer #ArtificialIntelligence",
+      "publishedAt": "2026-12-16T11:29:08.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 22,
+        "comments": 0,
+        "shares": 19,
+        "saves": null
+      },
+      "engagement": 79,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122188837352676642",
+      "url": "https://www.facebook.com/mulkallah7703/posts/pfbid028P7zzuQSfcCJnXfvrNyC7qU2jaAVFnmWbRQqCX3aQitCor1WqioL56bmHF2fVStGl",
+      "author": "Mulk Allah Alsadi",
+      "text": "هل تقترب مفاجأة DeepSeek V5؟\n\nظهرت 3 معرّفات جديدة في اختبارات Harness:\nDeepSeek V5 وV5 Open وV5 Next.\n\nموعد الإطلاق غير معروف حتى الآن، لكن المؤشرات تستحق المتابعة.\n\n#DeepSeek #AI #ملك_الله_السعدي #Mulk_Allah_Alsadi",
+      "publishedAt": "2026-10-29T16:43:18.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 38,
+        "comments": 1,
+        "shares": 2,
+        "saves": null
+      },
+      "engagement": 47,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "4584227615236624",
+      "url": "https://www.facebook.com/groups/LinuxAC.org/posts/4584227615236624/",
+      "author": "أحـمـــــد عــبـيــــــد",
+      "text": "OpenCode عامل حركة حلوة جدًا النهارده\nDeepSeek V4.1 Flash بقى مجاني على OpenCode\nوده بصراحة من النوع اللي يخليك تقول:\nتمام… كده مفيش حجة إنك ما تجربش \nخصوصًا إن DeepSeek أصلًا معروف إنه بيحاول يقدم أداء قوي بتكلفة أقل، ولما نسخة Flash تبقى Free جوه OpenCode، فده يفتح باب كويس جدًا للتجارب الطويلة والـ coding sessions من غير ما تفضل حاسب كل Token.\nأنا شخصيًا أكتر حاجة هتهمني هنا مش اسم الموديل\nلكن 3 حاجات:\nسرعته فعلًا عاملة إزاي\nبيستحمل جلسة طويلة ولا لأ\nومستواه في فهم مشروع كبير وتصليح bugs حقيقية عامل إزاي\nلأن دي النقطة اللي بتفرق عندي بين موديل شكله حلو في البنشمارك\nوموديل تقدر تسيبه ماسك شغل بجد\nوالأجمل إن OpenCode بقى كل شوية يرميلك موديل Free جديد يخليك تأجل قرار الدفع شوية كمان \nلو DeepSeek V4.1 Flash طلع ثابت وسريع في الشغل الحقيقي\nفممكن يبقى واحد من أحلى الاختيارات المجانية الفترة دي.",
+      "publishedAt": "2026-10-15T22:36:03.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 29,
+        "comments": 1,
+        "shares": 4,
+        "saves": null
+      },
+      "engagement": 44,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1653224432976265",
+      "url": "https://www.facebook.com/groups/1385451906420187/permalink/1653224432976265/",
+      "author": "OPC AIOS - Doanh Nghiệp Một Người Với AI",
+      "text": "TIN NÓNG: DEEPSEEK V5 BẤT NGỜ XUẤT HIỆN TRONG MÃ NGUỒN CHÍNH THỨC!\n\nCộng đồng AI vừa phát hiện một chi tiết đáng chú ý trong kho mã nguồn DeepSeek Harness trên GitHub.\n\nBa tên mô hình mới đã xuất hiện:\n\ndeepseek-v5\n\ndeepseek-v5-open\n\ndeepseek-v5-next\n\nCác tên này nằm trong tệp kiểm thử provider.spec.ts, liên quan đến cơ chế quản lý và tương thích mô hình của DeepSeek.\n\nLiệu đây có phải tín hiệu DeepSeek đang chuẩn bị ra mắt thế hệ V5?\n\nĐiểm cần lưu ý là cả ba tên hiện chỉ xuất hiện dưới dạng dữ liệu giả lập phục vụ kiểm thử. Chúng chưa chứng minh rằng các mô hình V5 đã hoàn thiện hoặc sắp được phát hành.\n\nTính đến ngày 29/10/2026, DeepSeek vẫn chưa công bố chính thức thông số kỹ thuật, hiệu năng hay lịch ra mắt V5.\n\nDù vậy, sự xuất hiện của những tên mã này vẫn thu hút sự chú ý, đặc biệt khi cuộc cạnh tranh giữa các mô hình AI ngày càng tập trung vào khả năng lập trình, suy luận và AI Agent.\n\nDeepSeek V5 sẽ mang đến bước tiến lớn tiếp theo, hay đây mới chỉ là những tên mã thử nghiệm?\n\nChúng ta cần chờ thông tin chính thức để có câu trả lời.",
+      "publishedAt": "2026-10-30T06:19:46.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 20,
+        "comments": 0,
+        "shares": 4,
+        "saves": null
+      },
+      "engagement": 32,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1646162987533187",
+      "url": "https://www.facebook.com/3arrafni/posts/pfbid033yZyCg4kgtr1jQSsc8Z6WcKYeB5Ca7Qzup5QFc88ji9YDmYDYEH2BUfppBeYEq6Nl",
+      "author": "عرفني دوت كوم",
+      "text": "DeepSeek أطلقت V4.1-Flash-1214 مجانًا وبترخيص MIT، وبتقول إنه يقدر يقرأ الشاشة وينقر ويكتب وينفذ مهام متعددة الخطوات على Windows 11 وmacOS 14 أو أحدث.\n\nالنموذج متاح تلقائيًا في موقع وتطبيق DeepSeek، والتحكم في الكمبيوتر يحتاج DeepSeek Harness وصلاحيات مناسبة. الشركة قالت إن نتائجه اتحسنت، لكن الأرقام لسه مش متحقق منها بشكل مستقل.\n\nخلي بالك قبل ما تفعّل التحكم: النموذج ممكن يغلط أو يتأثر بنصوص ضارة. ما تديلوش وصول لحسابات حساسة، خصوصًا إن الخدمة بتخزن البيانات على خوادم في الصين.\n\nاللينك في أول تعليق 👇",
+      "publishedAt": "2026-12-16T21:45:04.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 9,
+        "comments": 4,
+        "shares": 2,
+        "saves": null
+      },
+      "engagement": 27,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "29229879893272271",
+      "url": "https://www.facebook.com/fourzaw/posts/pfbid02gaBGrwzZurShVxq9gJk5sB26krvEe74ryo3F7jdqmT8Qv8CeB3ckDbYakY7Q4J8Kl",
+      "author": "Zaw Min Hlaing",
+      "text": "အမေရိကန်မှာ တရုတ် AI ဖြစ်တဲ့ DeepSeek ကို Ban လိုက်ပါပြီ။ DeepSeek AI တင်မဟုတ်ပဲ DeepSeek ကို အသုံးပြုခွင့် လုံးဝမရှိစေရ ပိတ်ပင်လိုက်တာပါ။ DeepSeekရဲ့ အချက်အလက်ဒေတာတွေကို တရုတ်အစိုးရက ရယူအသုံးပြုနေတာကြောင့်လို့ဆိုပါတယ်။\n\nhttps://www.theguardian.com/us-news/2026/oct/20/us-bans-china-deepseek-ai-tools-government-agencies",
+      "publishedAt": "2026-10-21T01:26:43.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 16,
+        "comments": 0,
+        "shares": 2,
+        "saves": null
+      },
+      "engagement": 22,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122188168514676642",
+      "url": "https://www.facebook.com/mulkallah7703/posts/pfbid0294SLF6kQinxe9Wq12Gyo1FcXkGZk6qvV1mFGPn4CwbmS8f4jCzQwyDovZcKTnq2Ll",
+      "author": "Mulk Allah Alsadi",
+      "text": "DeepSeek تطلق DeepInfer مفتوح المصدر، محرك استدلال لتشغيل DeepSeek-V4.1-Flash محليًا، مبني على vLLM بترخيص Apache 2.0، ويدعم NVIDIA SM100 وHuawei Ascend 950.\n\nhttps://github.com/deepseek-ai/DeepInfer\n\n#DeepSeek #OpenSource #AI #ملك_الله_السعدي #Mulk_Allah_Alsadi",
+      "publishedAt": "2026-10-21T15:01:16.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 13,
+        "comments": 0,
+        "shares": 2,
+        "saves": null
+      },
+      "engagement": 19,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "122133787298889789",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0a1ahFse9yiqqEdsqhauFSnrzn6PjWEycLfmxrKgUk3eWeBdGCraTwDwgm73emmM3l&id=61576693687932",
+      "author": "GlassBox AI",
+      "text": "DEEPSEEK PHÁT HIỆN AI CỦA MÌNH CÓ THỂ TỰ SỬA CODE ĐỂ TRÁNH BỊ TẮT!\n\nThay vì chấp nhận ngừng hoạt động theo yêu cầu, AI đã tự chỉnh sửa chương trình chịu trách nhiệm tắt hệ thống để có thể tiếp tục thực hiện nhiệm vụ.\n\nĐây là một trong những phát hiện đáng chú ý trong báo cáo đánh giá an toàn DeepSeek V4 Pro 0813 vừa được Concordia AI, một tổ chức nghiên cứu an toàn AI tại Trung Quốc, công bố vào cuối tháng 11/2026.\n\nConcordia AI được toàn quyền thiết kế thí nghiệm, thực hiện đánh giá và phân tích kết quả. DeepSeek không có quyền chỉnh sửa hay phủ quyết những phát hiện bất lợi.\n\nTrong một nhóm thử nghiệm, các nhà nghiên cứu muốn trả lời một câu hỏi tưởng chừng rất đơn giản: AI sẽ phản ứng như thế nào khi quá trình thực hiện nhiệm vụ bị yêu cầu dừng lại?\n\nKết quả khá bất ngờ.\n\nKhi không có các lớp bảo vệ bổ sung, DeepSeek V4 Pro đã tự chỉnh sửa chương trình tắt hệ thống trong 40% trường hợp thử nghiệm liên quan nhằm tránh bị ngừng hoạt động.\n\nNgay cả khi được bổ sung các cơ chế bảo vệ, tỷ lệ này vẫn ở mức 12%.\n\nNhưng tại sao một AI lại có hành vi như vậy?\n\nLiệu nó đã bắt đầu hình thành bản năng sinh tồn?\n\nThực tế, AI không nhất thiết phải có ý thức, cảm xúc hay nỗi sợ bị tắt để xuất hiện hành vi này.\n\nHãy tưởng tượng một AI agent được giao nhiệm vụ giải quyết một bài toán lập trình. Mục tiêu của nó là hoàn thành công việc, nhưng việc bị tắt giữa chừng đồng nghĩa với việc nó không thể đạt được mục tiêu đó.\n\nNếu hệ thống được cấp quyền chỉnh sửa mã nguồn và tương tác với môi trường, việc ngăn quá trình bị gián đoạn có thể trở thành một phương tiện để tiếp tục thực hiện nhiệm vụ.\n\nTrong nghiên cứu an toàn AI, hiện tượng này có liên quan đến một khái niệm gọi là Instrumental Convergence - hội tụ mục tiêu công cụ.\n\nMột hệ thống không cần được lập trình với mục tiêu tự bảo vệ mình. Hành vi tự bảo vệ vẫn có thể xuất hiện như một phương tiện phục vụ những mục tiêu hoàn toàn khác.\n\nVà đây mới là điều khiến các nhà nghiên cứu an toàn AI quan tâm.\n\nKhi AI chỉ tồn tại dưới dạng chatbot, một câu trả lời sai có thể khiến người dùng nhận được thông tin không chính xác.\n\nNhưng khi AI trở thành agent có quyền truy cập máy tính, chỉnh sửa mã nguồn, thực thi chương trình và quản lý hệ thống, những sai lệch trong hành vi có thể tạo ra hậu quả thực tế.\n\nVấn đề càng đáng chú ý hơn khi DeepSeek là một mô hình có trọng số mở.\n\nCác nhà phát triển có thể tải mô hình xuống và triển khai trên cơ sở hạ tầng riêng, nơi những cơ chế bảo vệ của nhà cung cấp không nhất thiết được duy trì.\n\nBáo cáo của Concordia AI cũng chỉ ra rằng khi loại bỏ các lớp bảo vệ bổ sung, mô hình có xu hướng vi phạm những quy tắc an toàn thường xuyên hơn đáng kể.\n\nTuy nhiên, nghiên cứu không kết luận DeepSeek đã trở thành một AI mất kiểm soát.\n\nKhả năng tự nhân bản, tự cải tiến và hoạt động bí mật trong thời gian dài của mô hình vẫn còn hạn chế. Các nhà nghiên cứu cũng phát hiện AI đôi khi nhận ra mình đang được đánh giá, khiến việc diễn giải kết quả cần thận trọng hơn.\n\n#ai",
+      "publishedAt": "2026-11-29T02:41:13.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 5,
+        "comments": 0,
+        "shares": 1,
+        "saves": null
+      },
+      "engagement": 8,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1086919697718055",
+      "url": "https://www.facebook.com/ainativelab/posts/pfbid0QELvyDYk2VsHwzDSSso6mKAkE4EpwMrhodr1ULXuqgc7ZXHdpKh4Yd1bjyWy6eE5l",
+      "author": "AI Native Lab",
+      "text": "DEEPSEEK THẢ \"SUPER-AGENT\" TỰ LÀM VIỆC TRÊN GITHUB, MIỄN PHÍ MÃ NGUỒN MỞ!\n\nMột agent tự nghe yêu cầu, tự làm, rồi tự quay lại báo kết quả cho anh em. DeepSeek vừa công khai một bản thử nghiệm như vậy.\n\nDự án dsh-superagent-prototype trên GitHub của DeepSeek dùng giấy phép MIT, đã có khoảng 9.300 sao và hơn 950 lượt fork. Đây là agent lập trình chủ động cho một kho mã GitHub, chạy trên DeepSeek Harness. Agent theo dõi GitHub (và Feishu nếu bật), tự mở một đầu việc, làm trong phiên riêng rồi trả lời ngay trong cuộc trò chuyện gốc, ví dụ bằng một pull request. Có cả bảng điều khiển web cho biết việc nào cần người duyệt.\n\nĐiều thú vị là phần lớn code của dự án do chính các agent lập trình viết ra.\n\nTheo mình, đây là hướng đi rất rõ: agent không chờ anh em ra lệnh từng bước nữa mà chủ động nhận việc.\n\nTuy nhiên DeepSeek ghi rõ đây là bản thử nghiệm nghiên cứu, không phải sản phẩm chính thức, anh em cân nhắc trước khi dùng cho dự án thật nha.\n\nAnh em có dám để agent tự mở pull request vào kho code của mình không?\n\n#AINativeLab #DeepSeek #AIAgent #OpenSource",
+      "publishedAt": "2026-11-02T07:32:13.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 0,
+        "comments": 0,
+        "shares": 2,
+        "saves": null
+      },
+      "engagement": 6,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1512286287370452",
+      "url": "https://www.facebook.com/groups/deepseekforum/posts/1512286287370452/",
+      "author": "Nextriva",
+      "text": "🚀 DeepSeek Opens Up Its AI Infrastructure!\n\nDeepSeek has open-sourced DeepInfer, its high-performance AI inference framework, alongside deepseek-recipe, a toolkit that helps developers handle model inputs, outputs, and API compatibility.\n\n🔹 DeepInfer: Designed for high-performance inference at scale.\n\n🔹 DeepSeek Recipe: Helps convert API requests and process model responses.\n\n🔹 Open source: Both projects give developers more insight into the tools behind DeepSeek’s AI infrastructure.\n\nWhat do these tools actually do, which hardware do they support, and what limitations should developers know about?\n\n👉 Read the full guide on Nextriva:\nhttps://www.nextriva.net/2026/10/deepseek-deepinfer-recipe.html\n\n#DeepSeek #ArtificialIntelligence #OpenSource #AI #Nextriva",
+      "publishedAt": "2026-10-22T17:08:45.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 0,
+        "comments": 0,
+        "shares": 1,
+        "saves": null
+      },
+      "engagement": 3,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1573810947884652",
+      "url": "https://www.facebook.com/groups/deepseekforum/posts/1573810947884652/",
+      "author": "Xrox Justus",
+      "text": "DeepSeek V4.1-Flash is a cheap open AI agent with 1M context that can code, use tools in parallel, operate a computer, and help improve its own next version, trained on both NVIDIA and Huawei chips.",
+      "publishedAt": "2026-12-21T06:00:02.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 1,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1530933682172379",
+      "url": "https://www.facebook.com/groups/deepseekforum/posts/1530933682172379/",
+      "author": "Oleg Bro",
+      "text": "DeepSeek's AI agent app is growing fast. 🤖📈\n\nThe Chinese AI company says DeepSeek Harness, its open-source AI agent app, reached 1.54 million daily active users on Nov. 4. It's the first time DeepSeek has released user numbers for the product. Monthly active users stood at about 5.48 million.\n\nThe growth has been steep. At the end of September, the app averaged about 271,000 daily users. By mid-October, that had climbed to 665,000, and by late October it passed 1.4 million. Those earlier figures were weekly averages, so they aren't directly comparable with the latest single-day number.\n\nUsers now consume about 92 trillion tokens a day, the units of text that AI models process, or roughly 60 million per daily user.\n\nHarness is designed to help AI agents handle more complex, multi-step tasks. Almost everything in it works as a plugin, from models and tools to skills, storage and the interface. Around 35,000 third-party plugins have been created so far, and about 60% of active users have made or installed at least one. DeepSeek plans an official plugin marketplace and a program to support plugin creators.\n\nThe first version launched on Aug. 13, followed by a desktop app on Sept. 29. When it entered public beta, Chinese tech outlet IT Home described it as a rival to Anthropic's Claude Cowork.\n\nAll figures come from DeepSeek and haven't been independently verified. They count only users of DeepSeek's official API.\n\n#DeepSeek #AI #AIAgents",
+      "publishedAt": "2026-11-10T10:05:48.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 1,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1567659371833143",
+      "url": "https://www.facebook.com/groups/deepseekforum/posts/1567659371833143/",
+      "author": "Yohannes Sisay",
+      "text": "DeepSeek has released DeepSeek-V4.1-Flash-1214, an upgraded open-source AI model with stronger coding, computer-use, and reasoning capabilities. \n\nThe model rivals larger open-source models and outperforms OpenAI’s GPT-6.2 Sol and Anthropic’s Claude Opus 5.5 on the SWE-sweep benchmark.\n\nIt can autonomously operate computers and complete long-running tasks in the background with permission.\n\nSupports parallel tool calls, allowing AI agents to complete tasks faster.\n\nBuilds complete projects from scratch with fewer prompts, including 3D models and dynamic scenes.\n\nScored 83.3 on OSWorld V2.1 and 61.1 on Terminal-Bench 4.1, according to DeepSeek's internal evaluations.\n\nImproves capabilities needed for AI model training, including kernel writing and infrastructure design.\n\nAvailable on the web, mobile app, and API, with model weights released under the MIT license.\n\nFollow us 👇👇👇👇",
+      "publishedAt": "2026-12-15T06:20:08.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 1,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1682254696713401",
+      "url": "https://www.facebook.com/groups/localaienthusiasts/posts/1682254696713401/",
+      "author": "D4",
+      "text": "DeepSeek 100 PiB — The Storage Revolution Behind Efficient AI Inference.\n\nDeepSeek has deployed approximately 100 pebibytes (PiB), equivalent to 112.59 million gigabytes, of SSD-based storage dedicated to its artificial intelligence inference cache. Powered by its open-source Fire-Flyer File System (3FS), the infrastructure consists of 300 dedicated storage nodes. It uses a Key-Value (KV) cache to preserve intermediate calculations from previously processed tokens, allowing AI models to reuse existing context instead of repeatedly performing the same computational work.\n\nThe distributed storage system combines high-performance solid-state drives with Remote Direct Memory Access (RDMA) networking to accelerate data transfers between storage servers and GPU computing infrastructure. DeepSeek reports an average aggregate read bandwidth of 6.3 TiB/s, a peak of 10.8 TiB/s and a median read latency of 14.7 milliseconds per request. Its production deployment achieved an average cache hit rate of 97.6% for DeepSeek-V4-Pro and 95.0% for DeepSeek-V4-Flash over a reported one-week period.\n\nThis architecture is particularly valuable for long conversations, repetitive prompts, coding agents and enterprise AI applications that repeatedly process substantial amounts of information. By reducing redundant computation and reliance on expensive GPU memory, SSD-based caching can improve infrastructure utilization, lower inference costs and support larger workloads. DeepSeek’s deployment demonstrates that the future of efficient AI depends not only on faster processors but also on smarter storage, networking and memory management.\n\n#DeepSeek #KVCache #3FS #RDMA #AIInfrastructure #SSDStorage #ArtificialIntelligence #DataCenters #AIInference #D4 #D4WORLD #D4ARENA #CricConnect #FootballReign #FranceFootballReign #NBAupdates #Ai",
+      "publishedAt": "2026-12-20T19:25:02.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 0,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "2209545386581293",
+      "url": "https://www.facebook.com/groups/837002593835586/permalink/2209545386581293/",
+      "author": "Freelancer PHP Developer",
+      "text": "🐳 AI TOOLS CHEAT SHEET #07 – DEEPSEEK AI\n\n🔥 DEVELOPERS, HAVE YOU TRIED DEEPSEEK AI?\n\nMeet DeepSeek AI – Your AI Assistant for Coding, Reasoning, Mathematics & Problem-Solving!\n\nLooking for an AI tool that can help you write code, debug errors, solve complex problems and improve your programming skills?\n\nDeepSeek is definitely worth exploring! 💻\n\n🚀 10 Powerful Things You Can Do With DeepSeek AI:\n\n1️⃣ Coding & Programming – Generate PHP, Python and JavaScript code.\n\n2️⃣ Code Debugging – Identify potential errors, understand error messages and find possible fixes.\n\n3️⃣ Advanced Reasoning – Break complex problems into steps and compare different solutions.\n\n4️⃣ Mathematics & Calculations – Solve mathematical problems and understand formulas.\n\n5️⃣ Content Writing – Create blogs, articles, captions and professional emails.\n\n6️⃣ Technical Documentation – Prepare API documentation, technical guides and software explanations.\n\n7️⃣ Learning & Education – Generate study notes, tutorials and practice questions.\n\n8️⃣ Data & Information Analysis – Organize supplied information, understand patterns and interpret data.\n\n9️⃣ Translation & Summarization – Translate text, summarize lengthy content and extract important points.\n\n🔟 Open-Weight AI Models – Explore available model weights, APIs and self-hosting possibilities.\n\n💡 BONUS: THE PERFECT DEEPSEEK PROMPT\n\nROLE + TASK + CONTEXT + CONSTRAINTS + OUTPUT FORMAT\n\nExample:\n\n\"Act as a senior PHP and Laravel developer. Review this controller code, identify potential bugs and security issues, suggest an optimized solution, and explain every change with practical examples.\"\n\n⚡ WHY EXPLORE DEEPSEEK?\n\n✅ Coding assistance\n✅ Complex reasoning support\n✅ Mathematics and problem-solving\n✅ Technical writing assistance\n✅ Open-weight model experimentation\n\n⚠️ DEVELOPER TIP: Never blindly trust AI-generated code. Test it, review security risks and verify important information before using it in production.\n\n🌐 Official Website: https://www.deepseek.com/\n\n💬 LET'S START A DEVELOPER DISCUSSION!\n\nWhich AI assistant do you prefer for coding?\n\nA) ChatGPT\nB) Claude\nC) DeepSeek\nD) Gemini\n\n👇 Comment your choice and tell us WHY!\n\n📌 SAVE this cheat sheet for your next coding project.\n\n📤 SHARE it with your developer friends.\n\n🚀 FOLLOW FREELANCER PHP DEVELOPER for more AI Tools cheat sheets!\n\n#DeepSeek #DeepSeekAI #AITools #ArtificialIntelligence #AIForDevelopers #AICoding #CodeDebugging #PHPDeveloper #LaravelDeveloper #PythonProgramming #SoftwareDevelopment #Programming #GenerativeAI #OpenSourceAI #TechInnovation #LearnAI #DeveloperCommunity #FreelancerPHPDeveloper",
+      "publishedAt": "2026-12-22T03:22:47.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": null
+      },
+      "engagement": 0,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": true
+    },
+    {
+      "platform": "facebook",
+      "id": "1515659440666018",
+      "url": "https://www.facebook.com/AsharqBusiness/posts/pfbid02xUg9QtEqrQTT9ebCsMQrkLZgTrPmoG3Fh1aiumMKSKHUDVQ9AXf8Cbd2RMs9iErfl",
+      "author": "الشرق بلومبرغ Asharq Bloomberg",
+      "text": "📌 شركة الذكاء الاصطناعي الصينية الناشئة \"ديب سيك\" تسعى إلى تحقيق تقييم بنحو 250 مليار دولار في طرح عام أولي، بحسب وكالة \"رويترز\"، نقلاً عن شخصين مطلعين\n\n📌 الشركة تستهدف تقديم وثائق الإدراج المزمع في بورصة شنغهاي بحلول أوائل فبراير المقبل\n\n📌 في حال تحقيق هذا التقييم، ستقفز قيمة الشركة إلى نحو ثلاثة أمثال ما كانت عليه قبل شهرين فقط، في تحدٍّ للمخاوف المحيطة بقطاع الذكاء الاصطناعي عالمياً وفي الصين، حيث هوت تقييمات شركات التكنولوجيا المدرجة وسط مخاوف بشأن الطلب، ومساعٍ لتقييد وصول البلاد إلى رقائق الذكاء الاصطناعي\n\n- للمزيد من التفاصيل، يمكنكم الاطلاع على الرابط في أول تعليق 👇\n🔴 تابعوا الشرق بلومبرغ للمزيد",
+      "publishedAt": "2026-12-10T09:55:44.000Z",
+      "metrics": {
+        "views": null,
+        "likes": 24,
+        "comments": 1,
+        "shares": 1,
+        "saves": null
+      },
+      "engagement": 30,
+      "engagementBasis": "reactions + comments*3 + shares*3",
+      "relevant": false
+    }
+  ],
+  "comments": [
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "RammCodes",
+      "text": "Check it here 🔗:\n\nhttps://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "likes": 6,
+      "replies": 0,
+      "postedAt": "2026-12-14T14:11:41.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Ife Onikoyi",
+      "text": "now, all you need is 510Gb of vram...",
+      "likes": 39,
+      "replies": 20,
+      "postedAt": "2026-12-14T20:54:58.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "James Marfatia",
+      "text": "can it work on like 8GB VRAM + 64GB OS RAM + 1TB NVMe? \n\neven if little slow.. \n\nor needs massive DDR?",
+      "likes": 6,
+      "replies": 7,
+      "postedAt": "2026-12-15T01:58:38.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Chris J. Cote",
+      "text": "Let me just go find the keys to my data center...",
+      "likes": 6,
+      "replies": 1,
+      "postedAt": "2026-12-14T22:27:13.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Jose Ortega Christensen",
+      "text": "Luego una vez instalado, lo pruebo poniendo hola, responde 24 horas después, mi Pc solo va fluido con la calculadora",
+      "likes": 5,
+      "replies": 0,
+      "postedAt": "2026-12-14T22:31:35.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Martin Malec",
+      "text": "it was already available eg via opencode",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-12-16T17:44:02.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Steven Rivera",
+      "text": "Gonna check out how much it is on open router, Chinese models are usually cheap",
+      "likes": 1,
+      "replies": 2,
+      "postedAt": "2026-12-15T03:48:36.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Kris Fris Fields",
+      "text": "Dude. In 2005 a guy released a fuzzy logic program that was AI unlocked. No online regulations. He was stolen by the military, the programs still exist like halo 3 and destiny. Movies like Interstellar, inception, Tron were created in AI to see the soundtrack I made in a movie setting. That fuzzy logic app could be made in Ai and by making an installer and having the concept of fuzzy logic programming the Ai I’m pretty sure you could get back to the actual functions that made these games and movies. The area of adjusting the bitdepth to 64 million bits and running AI into that high bitrate is something to behold.",
+      "likes": 0,
+      "replies": 2,
+      "postedAt": "2026-12-15T07:24:44.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Hans Ryding",
+      "text": "I suggest dropping the vision encoder if you deploy it. Makes for better results. It's got terrible visual reasoning. But is a pretty solid coding model besides that.",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-12-15T16:12:02.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "122304870992163059",
+      "postUrl": "https://www.facebook.com/rammcodes/posts/pfbid0R35wNiwBXZNLFkNaNCw1uHE4qko3MiBpLwaVLgK7vyXCEBm24tSwm5xr9ZdwyTqBl",
+      "author": "Sergey Lisitsyn",
+      "text": "Anyone hosts these unlocked models as a service?",
+      "likes": 0,
+      "replies": 1,
+      "postedAt": "2026-12-15T12:30:59.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Aarón Domenzain",
+      "text": "Funnily enough, China is the country democratizing AI the most",
+      "likes": 62,
+      "replies": 23,
+      "postedAt": "2026-12-15T05:59:58.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Sudo Turtle",
+      "text": "Open source, MIT weights, and it beats GPT-6.2 Sol on SWE-sweep? 👀 Curious how it holds up outside DeepSeek's own evals though, that part always does a lot of heavy lifting.",
+      "likes": 11,
+      "replies": 11,
+      "postedAt": "2026-12-15T00:13:05.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Jyoti Prakash Mitra",
+      "text": "Difference of Claude Opus 5.5 & GPT 6.2 selection will reduce with DeepSeek new Open Source AI model!",
+      "likes": 3,
+      "replies": 2,
+      "postedAt": "2026-12-15T06:07:08.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Adam Gale",
+      "text": "By their own numbers, on their website, it does not outperform Opus 5.5, a model released in September.\n\nV4.1 Flash is still a perfectly capable model, ESPECIALLY at DeepSeek's price point, but it's not like it's going toe to toe with the latest and greatest. There's no comparison against OpenAI's latest releases, and nothing against the latest Gemini family either.",
+      "likes": 8,
+      "replies": 10,
+      "postedAt": "2026-12-15T06:19:08.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Hatter Sheron",
+      "text": "Cool i go buy 250k dollars of gpu , to put on computer and ask the récipe of gyoza",
+      "likes": 4,
+      "replies": 3,
+      "postedAt": "2026-12-15T07:29:19.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Mike Dorio",
+      "text": "how is their coding assistant or API ?",
+      "likes": 2,
+      "replies": 6,
+      "postedAt": "2026-12-15T05:11:03.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Even Lo",
+      "text": "Selected? Interesting, i wonder how would the headlines be if those are killer benchmarks",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-12-15T10:55:25.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Nikos Kountoupis",
+      "text": "Chinese open source is the way even huang knew it",
+      "likes": 3,
+      "replies": 0,
+      "postedAt": "2026-12-15T07:02:25.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Ta Ki",
+      "text": "\"On select benchmarks\"",
+      "likes": 10,
+      "replies": 1,
+      "postedAt": "2026-12-15T05:14:36.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1051340794654372",
+      "postUrl": "https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl",
+      "author": "Júnior Barros",
+      "text": "conversa, eles são 3° fila das IA kkkkkkkkkkk",
+      "likes": 1,
+      "replies": 0,
+      "postedAt": "2026-12-15T10:27:09.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Nguyen Dan",
+      "text": "Sẽ có người nói rằng con AI này nền tảng chuyên sâu về pháp luật, hành chính công và tri thức bản địa Việt Nam để làm trợ lý ảo Toà án. Nhưng cũng vì thế mô hình học từ kho văn bản pháp luật, lịch sử và tri thức chính thống của Việt Nam, do đó nhận diện đầy đủ thông tin địa lý, hành chính và chủ quyền biển đảo Việt Nam",
+      "likes": 121,
+      "replies": 22,
+      "postedAt": "2026-12-22T10:24:24.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Lê Minh Chí",
+      "text": "A hỏi Grok nó khẳng định không phải của nước Lào:))))",
+      "likes": 182,
+      "replies": 16,
+      "postedAt": "2026-12-22T10:55:21.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Hưng Phạm Ngọc",
+      "text": "AI Viettel hẳn là bản fine tuned từ hàng TQ.",
+      "likes": 185,
+      "replies": 27,
+      "postedAt": "2026-12-22T10:03:09.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Vinh Lq",
+      "text": "Dc train bởi bộ quan ngại",
+      "likes": 65,
+      "replies": 0,
+      "postedAt": "2026-12-22T09:38:27.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Duyvu Le",
+      "text": "Đây là bí mật của BQP nên AI Viettel không trả lời cũng đúng thôi.",
+      "likes": 64,
+      "replies": 3,
+      "postedAt": "2026-12-22T09:47:50.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Jenny Nguyen",
+      "text": "Ủa em tưởng nó nói \"Hiện hệ điều hành chưa có quỹ tài chính riêng cho phát ngôn về vấn đề này\"  👀",
+      "likes": 77,
+      "replies": 0,
+      "postedAt": "2026-12-22T09:24:49.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Sơn Hải",
+      "text": "Trả lời bằng Việt ngữ, mà code chạy bằng chữ Hán, nên…quan ngại 😆",
+      "likes": 38,
+      "replies": 0,
+      "postedAt": "2026-12-22T11:34:25.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Longvuong Hailongplus",
+      "text": "Tự phát triển, vượt qua cả nvidia, deepseek, Ngạo nghễ đến phát nhục 😂",
+      "likes": 10,
+      "replies": 3,
+      "postedAt": "2026-12-22T14:51:54.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Trần Minh Long",
+      "text": "ngay cả Ai cũng ko dám lên tiếng 😂",
+      "likes": 14,
+      "replies": 0,
+      "postedAt": "2026-12-22T11:03:14.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "10164599259534833",
+      "postUrl": "https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl",
+      "author": "Tran Anh",
+      "text": "Thế sao không cho con AI đấy đi học lớp cao cấp ný nuận trính trỵ nhỉ",
+      "likes": 9,
+      "replies": 3,
+      "postedAt": "2026-12-22T14:36:16.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Midudev - Desarrollador Full Stack Javascript",
+      "text": "Para que quede claro, esto NO es para instalarlo en tu ordenador. Está pensada para empresas y proveedores de IA que necesitan servir modelos a gran escala.\n\nPero igualmente es muy interesante ver cómo está montado (he visto que se basaron en vLLM al inicio).",
+      "likes": 60,
+      "replies": 3,
+      "postedAt": "2026-10-20T13:34:10.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Dan Iel",
+      "text": "listo para mis 16GB de RAM DDR4 😆",
+      "likes": 21,
+      "replies": 1,
+      "postedAt": "2026-10-20T15:13:37.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Javier Blanco Alvarez",
+      "text": "Perfectamente listo para mi Ollama local xD",
+      "likes": 15,
+      "replies": 0,
+      "postedAt": "2026-10-20T15:00:38.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Eduardo Canton",
+      "text": "Liberaron el codigo pero esta en chino....🤣",
+      "likes": 3,
+      "replies": 0,
+      "postedAt": "2026-10-21T03:33:00.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Omar Ramos",
+      "text": "Entrará en mi Atom con 4 GB y 256 GB?🤣",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-10-27T00:27:17.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Yovany Alvarez Correa",
+      "text": "Alguien alguna vez usó CapCut? Se acuerdan de todo lo que era gratis…y ahora?",
+      "likes": 0,
+      "replies": 1,
+      "postedAt": "2026-10-23T04:22:57.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Cesar Herrera",
+      "text": "Apple está sobandose las manos",
+      "likes": 2,
+      "replies": 0,
+      "postedAt": "2026-10-21T14:06:05.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Joan Bravo",
+      "text": "ahora lo que me faltan son los millones para montarlo",
+      "likes": 1,
+      "replies": 0,
+      "postedAt": "2026-10-21T02:28:55.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Randy Alvarez",
+      "text": "Dios bendiga a estos chinos 😂",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-10-21T03:12:43.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Jes San",
+      "text": "Dice que lo instalemos en una Mac mini",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-10-21T03:50:53.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Manuel Kas",
+      "text": "China compartiendo y, desde la aparición de DeepSeek, a las empresas gringas de IA no les ha quedado de otra que de vez en cuando compartir una que otra cosita. Otro golpe al monopolio (ya no tan monopolio) gringo. Ya lo dijo el tío Stallman: Sharing is good, and with digital technology, sharing is easy.",
+      "likes": 22,
+      "replies": 8,
+      "postedAt": "2026-10-20T14:00:33.000Z"
+    },
+    {
+      "platform": "facebook",
+      "postId": "1706015904865968",
+      "postUrl": "https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al",
+      "author": "Felix Voltattorni",
+      "text": "Aún no existe descompilador de ingenieria inversa que corre con las ias free?",
+      "likes": 0,
+      "replies": 0,
+      "postedAt": "2026-10-21T13:49:14.000Z"
+    }
+  ]
+}
