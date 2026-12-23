@@ -45,12 +45,14 @@ description: >
 | YouTube | `sft /free/youtube/search` → 回退 `crawl4ai /youtube/search` $0.00027 | `sft /free/youtube/comments` / `dataforseo /serp/youtube-comments` $0.002 |
 | Reddit | `litescrape /reddit/search` $0.00015 | `sft /free/reddit/comments` / `anyapi /reddit.post_comments` $0.0005 |
 | X (Twitter) | `sft /free/x/search` → 回退 `scrapecreators /twitter/search-posts` $0.0019（无日期过滤） | `sft /free/x/replies` → 付费回退 `anyapi /twitter.replies` $0.0002 |
+| Facebook（可选，需显式指定） | `anyapi /facebook.search_posts` route=socialcrawl $0.00102/条（每次最多 20 条，约 $0.0204；无排序参数；full 模式用 `--keywords` 第 1 个词再搜一轮） | 仅付费 `anyapi /facebook.post_comments` $0.0012/首屏（约 8–10 条） |
 
 - `sft /free/*` 共用免费额度：**50 次/小时、200 次/天（按 workspace）**。脚本自动处理：额度耗尽后评论切付费兜底（含 X）；YouTube / X 搜索自动走付费回退；Instagram 主题页 404 时自动回退 hashtag 搜索。快速模式约 12 次免费调用，完整模式约 22 次。
 - 兜底开关由脚本内部判断（检测到 `Rate limited on sft` 即切换），无需手动传参；`meta.endpointCalls` 会记录每次实际调用的端点，报告与结论里可据此说明数据口径。
+- Facebook 不在默认平台列表，需传 `--platforms facebook`；搜索每次最多 20 条且无排序参数，评论只抓首屏（8–10 条），样本偏小需在报告标注置信度。
 - 互动口径（各平台不同，脚本已写入 `engagementBasis`，报告只做平台内比较）：
   - TikTok = 赞 + 藏×2 + 转×3 + 评×3
-  - YouTube = 赞 + 评×3；Reddit = upvotes + 评×2；X = 赞 + 回复×3 + 转发×3
+  - YouTube = 赞 + 评×3；Reddit = upvotes + 评×2；X = 赞 + 回复×3 + 转发×3；Facebook = 反应 + 评×3 + 转×3（无播放量）
   - Instagram 主端点（search-popular）只返回 `play_count`，**互动 = 播放量，不是点赞**；hashtag 回退端点返回真实 `like_count`/`comment_count`（互动 = 赞 + 评×3）。按帖的 `engagementBasis` 为准，两者不可混比
 
 ---
