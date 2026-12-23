@@ -29,6 +29,7 @@ description: >
   - 检查：`monid whoami` 能返回用户/workspace 即可。
   - 缺失时向用户索取 Key，写入工作目录 `.env`（`MONID_API_KEY=<key>`），只回显前 4 位；**任何真实密钥都不能写进 SKILL.md / 脚本 / 报告**。
 - **运行目录**：在工作目录（workspace 根）执行脚本，产物落在 `data/` 与 `reports/`。
+- **Skill 目录**：下文 `<skill-dir>/scripts/...` 指本 skill 的安装目录，按你的 Agent 约定取值，例如 `.agent/skills/overseas-social-research`、`.claude/skills/overseas-social-research`、`.workbuddy/skills/overseas-social-research` 或 `~/.agent/skills/...`。
 - **成本**：Monid workspace 钱包按次计费。免费额度可用时，快速模式约 **$0.001**；`sft /free/*` 额度耗尽时脚本自动切付费兜底，快速模式约 **$0.005–0.012**、完整模式最坏约 **$0.02**。运行前若钱包余额为 0，先提示用户充值（`monid balance`）。
 
 > Git Bash 下手动调 CLI 时，`-e /xxx` 会被路径改写，需加前缀 `MSYS_NO_PATHCONV=1`（脚本内已处理）。
@@ -69,7 +70,7 @@ description: >
 ### Step 1：采集
 
 ```bash
-node .workbuddy/skills/overseas-social-research/scripts/collect.mjs \
+node <skill-dir>/scripts/collect.mjs \
   --query "portable blender" \
   --mode fast \
   --time last-3-months \
@@ -148,14 +149,14 @@ node .workbuddy/skills/overseas-social-research/scripts/collect.mjs \
 ### Step 4：生成报告
 
 ```bash
-node .workbuddy/skills/overseas-social-research/scripts/render.mjs \
+node <skill-dir>/scripts/render.mjs \
   --data data/overseas_portable_blender.json \
   --analysis data/overseas_portable_blender.analysis.json \
   --out reports/portable_blender_20261223_1840.html
 ```
 
 - 脚本会写出单文件 HTML（内联 CSS，离线可看），含：评分、核心结论、痛点/方案/信号/机会/建议、平台数据表、各平台热帖 Top 3、高赞评论摘录、四维标签、用户画像、分平台情绪、方法与口径说明。
-- 用 `present_files` 把报告打开给用户。
+- 把报告路径（及预览/打开方式）给用户；支持预览面板的工具直接打开。
 - 最终回复：**先一句话结论（分数 + 判断）→ 2–4 条关键发现（带平台证据）→ 报告路径**。不要贴大段内容。
 
 ---
