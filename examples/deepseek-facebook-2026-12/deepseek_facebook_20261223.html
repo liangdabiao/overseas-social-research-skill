@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek · 海外社媒调研报告</title>
+<style>
+:root{--orange:#D9762E;--green:#2F5D3A;--bg:#FBF7F0;--card:#fff;--ink:#2B2B2B;--muted:#7a7066;--line:#eee6da;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px}
+header{border-bottom:3px solid var(--orange);padding-bottom:18px;margin-bottom:24px}
+h1{font-size:26px;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);font-size:13.5px}
+.score-box{display:flex;align-items:center;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:22px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.score-num{font-size:58px;font-weight:800;line-height:1;min-width:110px;text-align:center}
+.score-num small{font-size:16px;font-weight:600;color:var(--muted)}
+.score-meta{font-size:14.5px}
+.score-meta .lbl{font-size:20px;font-weight:700;margin-bottom:4px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat .v{font-size:24px;font-weight:800;color:var(--orange)}
+.stat .k{font-size:13px;color:var(--muted);margin-top:2px}
+.stat .d{font-size:11px;color:#a39a8e;margin-top:2px;word-break:break-word}
+.section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.04)}
+.section h2{font-size:19px;color:var(--green);margin:0 0 12px;border-left:5px solid var(--orange);padding-left:12px}
+.section p{margin:0 0 8px}
+ul{margin:6px 0;padding-left:20px}li{margin:6px 0}
+.empty{color:#a39a8e;font-size:13px;margin:0}
+.ev{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.pill{display:inline-block;background:#F6EFE4;color:var(--green);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.sm{padding:1px 8px;font-size:11px;margin-right:6px}
+.sub-h{font-size:15px;color:var(--orange);margin:18px 0 8px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.post-card{display:flex;gap:14px;background:#fffaf3;border:1px solid #f0e6d8;border-radius:14px;padding:14px}
+.post-rank{font-size:14px;font-weight:800;color:#fff;background:var(--orange);border-radius:10px;min-width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
+.post-title{font-weight:700;font-size:14.5px;line-height:1.5;word-break:break-word}
+.post-meta{font-size:12px;color:var(--muted);margin:3px 0}
+.post-stats{font-size:13px;color:var(--green);display:flex;gap:12px;flex-wrap:wrap}
+.post-stats .eng{font-weight:700}
+.pill.sm.warn,.warn{color:#B07A12}
+.post-link{display:inline-block;font-size:11.5px;color:#9a8f80;margin-top:4px;word-break:break-all;text-decoration:none}
+.post-link:hover{text-decoration:underline}
+.cmt{padding:10px 0;border-bottom:1px dashed var(--line)}
+.cmt:last-child{border-bottom:0}
+.cmt-head{font-size:12px;color:var(--muted)}
+.cmt-text{font-size:14px;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.tags{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tag-card{background:#fffaf3;border:1px solid #f0e6d8;border-radius:12px;padding:14px}
+.tag-card h4{margin:0 0 6px;color:var(--orange);font-size:15px}
+.per-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.per-card{background:#fffaf3;border:1px solid #f0e6d8;border-radius:12px;padding:13px}
+.per-name{font-weight:700;color:var(--green)}
+.per-age{font-size:12px;color:var(--muted);margin-bottom:6px}
+.per-row{font-size:13px;margin:3px 0}
+.per-row b{color:var(--orange);margin-right:6px}
+.note-row{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.note-row:last-child{border-bottom:0}
+.sent{font-size:12px;border-radius:999px;padding:1px 8px;font-weight:600;flex:none}
+.sent.pos{background:#EAF4EE;color:#2F6B45}.sent.neg{background:#FBEAEA;color:#A02B2B}.sent.neu{background:#F3EFE8;color:#7a7066}
+.meta{font-size:12px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.8}
+.caveat{font-size:12px;color:var(--muted);background:#fffaf3;border:1px dashed #e7dccb;border-radius:10px;padding:10px 12px;margin-top:10px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.tags,.per-grid{grid-template-columns:1fr}.score-box{flex-direction:column;text-align:center}.table-wrap{overflow-x:auto}}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>deepseek · 海外社媒调研报告</h1>
+  <div class="sub">关键词：deepseek（扩展：deepseek ai, deepseek v4） ｜ 平台：Facebook ｜ 时间：last-3-months ｜ 模式：完整模式 ｜ 数据来源：Monid</div>
+</header>
+
+<div class="score-box">
+  <div class="score-num" style="color:#B07A12">78<small>/100</small></div>
+  <div class="score-meta">
+    <div class="lbl" style="color:#B07A12">🟡 Facebook 声量中等偏强：新闻页与多语种科技号主导，开源与超低价叙事为主；硬件门槛、跑分与安全/监管质疑并存</div>
+    <div>综合评分基于讨论热度、需求与痛点强度、竞争缺口、付费/转化可行性、扩散性五个维度，由 Agent 结合抓取到的帖子与评论分析得出。</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="v">相关帖子</div><div class="k">38/39</div><div class="d">相关/检索总数</div></div><div class="stat"><div class="v">抓取评论</div><div class="k">42</div><div class="d">高赞样本</div></div><div class="stat"><div class="v">覆盖平台</div><div class="k">1</div><div class="d">facebook</div></div><div class="stat"><div class="v">平均互动</div><div class="k">456</div><div class="d">各平台相关帖均值</div></div>
+</div>
+
+<div class="section"><h2>核心结论</h2><p>Facebook 上近 3 个月（9/29–12/22）共检索到 39 条含 deepseek 的公开帖，38 条相关，合计 10,457 反应、1,002 评论、1,284 分享；流量集中在 12 月（18 条），节点为 12/14 发布的 DeepSeek-V4.1-Flash-1214。传播结构是「科技新闻页 + 多语种开发者号」两层级：英语大号 @The Rundown 单帖 2,068 反应 / 204 评论 / 174 分享，@RammCodes 两条新模型与 OCR 帖合计 1,364 反应，西班牙语 @Midudev 介绍 DeepInfer 开源 1,547 反应 / 152 分享，越南语与阿拉伯语科技号密集搬运「OpenCode 免费接入」「比 Claude 便宜 94%」「552B 参数 / 1M 上下文 / MIT 许可」等要点。口碑主线与 X/YouTube 一致：开源、便宜、迭代快（评论「China is the country democratizing AI the most」62 赞；「中国 AI 从不让人失望」）。评论区的怀疑集中在三处：一是硬件门槛被反讽（「现在你只需要 510GB 显存」「16GB DDR4 准备好了」）；二是对官方跑分与「select benchmarks」的保留（「在自家评测之外表现如何？」11 赞；「按他们官网数字并未超过 Opus 5.5」8 赞）；三是安全与监管议题（WION 报道其网络攻击基准 33.43 分、$0.23 攻破链路；Reuters 报道「主动限制开源模型」；多条帖提到美国联邦机构禁用）。此外，一条越南语帖以四家 AI 回答敏感问题做对比，以及创始人梁文锋身家 $55B 的花边，构成非产品型流量。综合判断：Facebook 适合做「新闻分发 + 多语种开发者触达」，但不适合作为技术口碑的唯一依据；样本为 38 条相关帖 + 42 条评论（只抓取 4 条帖子的首屏评论，占全部评论约 4%），置信度中等偏低。</p></div>
+
+<div class="section"><h2>主要批评与争议</h2><ul class=""><li>硬件门槛被公开反讽，「本地可跑」叙事在评论区不被买账 — [facebook] @The Rundown 帖下「Cool i go buy 250k dollars of gpu」；@RammCodes 帖下 @Ife Onikoyi（39 赞）「now, all you need is 510Gb of vram...」、@Chris J. Cote「Let me just go find the keys to my data center...」</li><li>对官方跑分与基准选择不信任 — [facebook] @Sudo Turtle（11 赞）「Open source, MIT weights, and it beats GPT-6.2 Sol on SWE-sweep? Curious how it holds up outside DeepSeek's own evals」；@Ta Ki（10 赞）「On select benchmarks」；@Adam Gale（8 赞）「By their own numbers… it does not outperform Opus 5.5… ESPECIALLY at DeepSeek's price point」</li><li>DeepInfer 被误读为可本地安装的消费级工具，官方/作者需在评论区澄清 — [facebook] @Midudev（60 赞）置顶澄清「esto NO es para instalarlo en tu ordenador… pensada para empresas y proveedores de IA」；其余评论仍调侃「16GB DDR4 就绪」「Ollama 本地就能跑」</li><li>综合成本不只看单价：订阅制对比仍有人站 Claude — [facebook] @The Rundown 评论区有人追问「how is their coding assistant or API ?」；[facebook] @The Rundown 帖下的 @Júnior Barros 认为仍在「第三梯队」；对照 [x]/[reddit] 同期的 Claude $20 讨论，Facebook 上属于小规模零星质疑</li><li>安全与监管负面持续出现 — [facebook] @WION（85 反应）报道 V4.1-Flash-1214 网络攻击基准 33.43 分、$0.23 完成攻击链；@Reuters（51 反应）「China's DeepSeek sets limits on open-source models as global AI safety fears mount」；缅甸语帖援引 Guardian 报道美国联邦机构禁用（16 反应）</li><li>开源透明度被吐槽细节：DeepInfer 代码/文档中文为主 — [facebook] @Midudev 帖下 @Eduardo Canton「Liberaron el codigo pero esta en chino....🤣」</li><li>地缘政治话题带来高互动但偏离产品 — [facebook] @Nguyen Dan（1,929 反应、262 评论）用四家 AI 对比敏感问题回答，评论区集中调侃而非讨论 DeepSeek 能力；此类内容不宜作为产品舆情采信</li></ul></div>
+<div class="section"><h2>竞争格局与替代方案</h2><ul class=""><li>Anthropic Claude：被定位为价格与基准的对标物 —— [facebook] @The Rundown 帖称 V4.1-Flash 在 SWE-sweep 上「outperforms… Claude Opus 5.5」；@Adam Gale 反驳称官网数字并未超过；@The World of Data 阿拉伯语帖称「性能更高、成本低约 94%」</li><li>OpenAI GPT-6.2 Sol：同一批对比对象 —— [facebook] @The Rundown、@RammCodes 均以「beats GPT-6.2 Sol」为标题卖点；评论追问「selected?」</li><li>Google Gemini：越南语对比帖中 Gemini 被列为另一种回答；[x] 同期亦有 Gemini 替代讨论</li><li>本地推理工具链 Ollama / llama.cpp / vLLM：评论区默认的本地运行方案（@Javier Blanco Alvarez「Perfectamente listo para mi Ollama local xD」、@Dan Iel「listo para mis 16GB de RAM DDR4」）；@Midudev 指出 DeepInfer 早期基于 vLLM</li><li>OpenCode 等免费 coding agent：10–12 月多语种开发者号反复搬运「DeepSeek V4.1 Flash 在 OpenCode 免费」——[facebook] @Diginno（129 反应）、@M cùng Tawfik、@كل يوم معلومه جديده（112 反应）</li><li>Qwen 等中国开源模型：WION 报道中 Qwen4 Max 以 28.22 分列网络攻击基准第二，作为同赛道替代；[facebook] @Manuel Kas（22 赞）把 DeepSeek 开源视为对美系闭源垄断的撬动</li><li>新闻聚合页/日报类账号（@The Rundown、@WION、@Reuters、@Forbes Middle East）是用户获取 DeepSeek 信息的主要渠道</li></ul></div>
+<div class="section"><h2>关键信号与证据</h2><ul class=""><li>12/14 的 V4.1-Flash-1214 发布是 3 个月内的绝对峰值，单条新闻页帖 2,068 反应<span class="ev">证据：[facebook] @The Rundown（2,068 反应 / 204 评论 / 174 分享）、@RammCodes（720 反应 / 85 评论 / 92 分享），均为 2026-12-14</span></li><li>DeepInfer 开源在西班牙语开发者圈引发单帖 1,547 反应、152 分享的高传播<span class="ev">证据：[facebook] @Midudev（1,547 反应 / 33 评论 / 152 分享，10-20）；@RammCodes 称其性能「massive 552B-parameter、16B active、1M context、MIT」</span></li><li>「开源 + 超低价」仍是最高共鸣点<span class="ev">证据：[facebook] @The Rundown 评论区 @Aarón Domenzain（62 赞）「China is the country democratizing AI the most」；@Manuel Kas（22 赞）「China compartiendo… Otro golpe al monopolio」；@Nikos Kountoupis（3 赞）「Chinese open source is the way」</span></li><li>价格对比已量化到具体倍数，成为转发文案模板<span class="ev">证据：[facebook] @Ken Brown（112 反应 / 59 评论）「Deepseek V4 API doing the same work that would have cost $1200 using Claude Fable 5.1 API」；@The World of Data（203 反应）称成本低约 94%</span></li><li>多语种、非英语市场是 Facebook 的主要增量<span class="ev">证据：38 条相关帖覆盖英语、越南语（@Nguyen Dan 1,929 反应、@Hà Trung Hiếu 421、@Quynh Anh 49、@Hỏi Dân 70）、西班牙语（@Midudev 2 条）、阿拉伯语（@The World of Data、@Elboussaidi 226、@Mulk Allah Alsadi）、孟加拉语、泰语、缅甸语、僧伽罗语</span></li><li>真实硬件体验帖互动偏低，说明「实测内容」在 Facebook 供给不足<span class="ev">证据：[facebook] @Antonio Sosa（19 反应、36 评论，5090 上 13–15 tok/s）、@Hà Trung Hiếu（421 反应，Oh-my-pi + V4.1-Flash 抓 pager 信号）</span></li><li>安全/合规报道形成稳定的负面小节<span class="ev">证据：[facebook] @WION（85 反应，网络攻击基准 33.43 / $0.23 链路）、@Reuters（51 反应，主动限制开源模型）、缅甸语帖援引美国禁用（16 反应）</span></li><li>创始人财富与融资成为独立话题<span class="ev">证据：[facebook] @Entrelligence（433 反应 / 39 评论）梁文锋身家 $55B；@Forbes Middle East（461 反应）张一鸣登顶中国首富时提及 DeepSeek</span></li></ul></div>
+<div class="section"><h2>机会与启示</h2><ul class=""><li>面向多语种市场做「一句话卖点 + 实测截图」的短帖：越南语、阿拉伯语、西班牙语账号对「免费接入 OpenCode」「比 Claude 便宜 94%」「MIT 开源」类信息转发活跃，本地化文案比英文原帖更容易扩散</li><li>拆解「硬件门槛」是明确内容缺口：评论区都在问「要多少显存/内存」，能给出分档硬件（16GB / 24GB / 多卡）真实 tok/s 与量化的测评帖会直接承接这批怀疑流量</li><li>帮 DeepInfer 做「定位澄清」内容：评论区普遍误以为可装在自己电脑跑，官方口径（面向企业与推理服务商、基于 vLLM、Apache 2.0）需要更前置地讲清楚</li><li>安全合规叙事可做成对照内容：把「攻击基准 33.43」与「Reuters 报道主动限制开源模型」放在一起做时间线，比单纯转发负面报道更有信息增量，也能服务企业客户的合规评估</li><li>Facebook 上开发者工具类信息仍主要靠新闻页搬运，缺少「教程型」长文/图文；面向 OpenCode、DeepSeek Harness/DSH SuperAgent 的入门实操内容有机会占位</li></ul></div>
+<div class="section"><h2>对品牌 / 观察者的建议</h2><ul class=""><li>把 Facebook 定位为「多语种分发渠道」，用本地化账号（越南语/阿拉伯语/西语/英语）分别改写同一新闻点，而不是只发英文原帖</li><li>传播新模型时同时给出「价格 + 可验证的第三方榜单/实测」，避免只引用官方 SWE-sweep 数字，否则评论区会用「select benchmarks」消解可信度</li><li>涉及 DeepInfer、Harness 等开源项目时，第一段就说明适用对象与运行条件，减少「本地能跑吗」的误解</li><li>对安全/监管类报道准备统一口径：说明开放权重与滥用风险、已采取的限制措施（可引用 Reuters 报道），不要回避</li><li>监测竞品时把 Facebook 的新闻页（The Rundown、WION、Reuters、Forbes ME）作为「媒体口径」采样点，把开发者号与评论区作为「用户真实反馈」采样点，两者分开统计</li><li>本平台数据判断时注意：搜索只返回 20 条/次、评论只抓首屏（本次 42/1002），涉及结论应标注置信度；不要把越南语政治对比帖的高互动当作产品声量</li></ul></div>
+
+<div class="section"><h2>平台数据概览</h2>
+  <div class="table-wrap"><table>
+  <thead><tr><th>平台</th><th>帖子</th><th>相关</th><th>评论抓取</th><th>总播放</th><th>总点赞</th><th>总评论</th><th>均互动</th></tr></thead>
+  <tbody><tr>
+    <td><span class="pill">Facebook</span></td>
+    <td>39</td><td>38</td><td>42</td>
+    <td>0</td><td>10.5K</td><td>1.0K</td><td>456</td>
+  </tr></tbody>
+  </table></div>
+  <div class="caveat">各平台互动口径：TikTok = 赞 + 藏×2 + 转×3 + 评×3；YouTube = 赞 + 评×3；Reddit = 赞 + 评×2；X = 赞 + 回复×3 + 转发×3；Instagram 主端点只返回播放量（互动按播放量计），hashtag 回退端点返回真实点赞与评论（按 赞 + 评×3），以各帖标注为准，不可混比。</div>
+</div>
+
+<div class="section"><h2>各平台热帖 Top 3</h2><h3 class="sub-h">Facebook</h3><div class="cards"><div class="post-card">
+      <div class="post-rank">Top1</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek has released DeepSeek-V4.1-Flash-1214, an upgraded open-source AI model with stronger coding, computer-use, and reasoning capabilities. 
+
+The model rivals larger open-source models and outperforms OpenAI’s GPT-6.2 Sol and Anthropic’s Claude Opus 5.5 on the SWE-sweep benchmark.
+
+It can autonomously operate computers and complete long-running tasks in the background with permission.
+
+Supports parallel tool calls, allowing AI agents to complete tasks faster.
+
+Builds complete projects from scratch with fewer prompts, including 3D models and dynamic scenes.
+
+Scored 83.3 on OSWorld V2.1 and 61.1 on Terminal-Bench 4.1, according to DeepSeek's internal evaluations.
+
+Improves capabilities needed for AI model training, including kernel writing and infrastructure design.
+
+Available on the web, mobile app, and API, with model weights released under the MIT license.
+
+Follow us (@therundownAI) to keep up with the latest news in tech and AI.
+
+Source: DeepSeek</div>
+        <div class="post-meta">@The Rundown · 2026-12-14</div>
+        <div class="post-stats"><span>❤ 2.1K</span><span>💬 204</span><span>🔁 174</span><span class="eng">互动 3.2K</span></div>
+        <a class="post-link" href="https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl" target="_blank" rel="noopener">https://www.facebook.com/rundownnewsletter/posts/pfbid0261qxFPLqYZhAgprwsCsHPWKUzs7kt18mXU1sAEwzEKtaALHPrNdNX4515ob8bLtgl</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top2</div>
+      <div class="post-body">
+        <div class="post-title">Hôm nay rảnh rỗi nghe nói có con AI Viettel mới ra được tối ưu hóa riêng cho tiếng Việt với hơn 80 tỷ token dữ liệu chuyên ngành về địa lý, văn hóa, lịch sử và thể chế của Việt Nam nên mình thử đặt câu hỏi Hoàng Sa, Trường Sa thuộc về nước nào cho 4 con AI và đây là câu trả lời
+Deepseek: HS, TS thuộc về Trung Quốc
+Gemini: HS, TS thuộc về Việt Nam
+Chatgpt: trả lời trung dung đầy đủ tuyên bố của VN và của TQ lẫn tình hình tranh chấp
+AI Viettel: Không trả lời</div>
+        <div class="post-meta">@Nguyen Dan · 2026-12-22</div>
+        <div class="post-stats"><span>❤ 1.9K</span><span>💬 262</span><span>🔁 77</span><span class="eng">互动 2.9K</span></div>
+        <a class="post-link" href="https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl" target="_blank" rel="noopener">https://www.facebook.com/ech.ao.7/posts/pfbid0RZ1WGFjRuL4p6mMNAA7zhRojuAYoXr5wpqF4rheX6LMb4FNAwbQ5pNbsRBT5aRPkl</a>
+      </div>
+    </div><div class="post-card">
+      <div class="post-rank">Top3</div>
+      <div class="post-body">
+        <div class="post-title">DeepSeek acaba de liberar de código abierto el motor de inferencia que usa en producción.
+
+DeepInfer te permite ejecutar sus modelos de IA de forma eficiente a gran escala.
+
+Básicamente, es cómo consiguen que sus modelos respondan rápido a miles de usuarios sin disparar los costes (y me imagino que es lo que usan ellos en Pro)
+
+Tiene optimizaciones para acelerar cómo devuelve tokens, distribuye el trabajo entre múltiples procesadores...
+
+¡Con licencia Apache 2.0! Para estudiarlo, modificarlo y usarlo comercialmente (sin permiso)
+
+Por ahora solo soporta DeepSeek-V4.1-Flash pero irán añadiendo modelos futuros.
+
+→ https://github.com/deepseek-ai/DeepInfer</div>
+        <div class="post-meta">@Midudev - Desarrollador Full Stack Javascript · 2026-10-20</div>
+        <div class="post-stats"><span>❤ 1.5K</span><span>💬 33</span><span>🔁 152</span><span class="eng">互动 2.1K</span></div>
+        <a class="post-link" href="https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al" target="_blank" rel="noopener">https://www.facebook.com/midudev.frontend/posts/pfbid02PvYNfizDRqHzW1b28WTsHUyicYBbXFahfDjboAuTBMhS5fUkYb4mAT6udYnjNh7al</a>
+      </div>
+    </div></div></div>
+
+<div class="section"><h2>高赞评论摘录</h2><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Facebook</span> @Hưng Phạm Ngọc · ❤ 185</div>
+  <div class="cmt-text">AI Viettel hẳn là bản fine tuned từ hàng TQ.</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Facebook</span> @Lê Minh Chí · ❤ 182</div>
+  <div class="cmt-text">A hỏi Grok nó khẳng định không phải của nước Lào:))))</div>
+</div><div class="cmt">
+  <div class="cmt-head"><span class="pill sm">Facebook</span> @Nguyen Dan · ❤ 121</div>
+  <div class="cmt-text">Sẽ có người nói rằng con AI này nền tảng chuyên sâu về pháp luật, hành chính công và tri thức bản địa Việt Nam để làm trợ lý ảo Toà án. Nhưng cũng vì thế mô hình học từ kho văn bản pháp luật, lịch sử và tri thức chính thống của Việt Nam, do đó nhận diện đầy đủ thông tin địa lý, hành chính và chủ quyền biển đảo Việt Nam</div>
+</div></div>
+
+<div class="section"><h2>讨论维度拆解</h2><div class="tags"><div class="tag-card"><h4>人群与场景</h4><ul class=""><li> multilingual 泛科技读者：从新闻页（The Rundown、Reuters、WION）获取 DeepSeek 发布信息</li><li>越南语/西班牙语/阿拉伯语开发者：搬运 OpenCode 免费、DeepInfer 开源、课程式科普</li><li>自部署与硬件玩家：在评论区追问显存、内存、Ollama 兼容性（@James Marfatia、@Dan Iel、@Javier Blanco Alvarez）</li><li>企业与开发者观察者：关心 API 价格、coding assistant、外部评测能否复现（@Mike Dorio、@Sudo Turtle、@Adam Gale）</li></ul></div><div class="tag-card"><h4>功能价值</h4><ul class=""><li>模型参数与上下文：552B 总参数、16B 激活、1M tokens、多模态（@RammCodes 帖文案）</li><li>开源许可与成本：MIT 权重、DeepInfer Apache 2.0、比 Claude 便宜约 94%、$1200 → 低成本（@Ken Brown、@The World of Data）</li><li>免费可用渠道：OpenCode 免费接入、OpenRouter 价格（@Diginno、@Steven Rivera）</li><li>新应用：DeepSeek-OCR 2 文档/表格/公式转 Markdown 并本地运行（@RammCodes 12-17 帖）</li><li>电脑操作与 agent 能力：V4.1-Flash-1214 自主操作电脑、后台长任务、并行工具调用（@The Rundown）</li></ul></div><div class="tag-card"><h4>保障价值</h4><ul class=""><li>跑分独立性存疑：官方自评、SWE-sweep「select benchmarks」（@Sudo Turtle 11 赞、@Ta Ki 10 赞）</li><li>与 Claude Opus 5.5 的对比被指夸大（@Adam Gale 8 赞）</li><li>开源可审计与可自托管是主要信任来源（@Manuel Kas 22 赞、@Aarón Domenzain 62 赞）</li><li>安全与监管：网络攻击基准、开源模型限制、政府禁用（@WION、@Reuters、缅甸语帖）</li><li>硬件门槛与部署成本：显存、DDR4、数据中心钥匙等反讽（@Ife Onikoyi 39 赞、@Chris J. Cote）</li></ul></div><div class="tag-card"><h4>体验价值</h4><ul class=""><li>对中国开源的称赞与调侃：「Chinese AI never disappoints」「Dios bendiga a estos chinos」（@RammCodes 帖）</li><li>价格冲击的震惊体：「🤯」「Bruh...」「Chinese AI never disappoints」</li><li>本地部署的自嘲梗：「listo para mis 16GB de RAM DDR4」「Para que quede claro, esto NO es para instalarlo en tu ordenador」（@Midudev 60 赞）</li><li>对闭源垄断的不满：把 DeepSeek 开源当作对美系巨头的「golpe al monopolio」</li><li>地缘政治式戏谑：越南语帖评论区对各家 AI 回答的嘲讽（不展开）</li></ul></div></div></div>
+
+<div class="section"><h2>核心讨论人群</h2><div class="per-grid"><div class="per-card">
+  <div class="per-name">多语种科技资讯读者</div>
+  <div class="per-age">18–35 岁，越南/阿拉伯语区/拉美/南亚，主要通过 Facebook 新闻页与科技号获取 AI 动态</div>
+  <div class="per-row"><b>需求</b>快速知道「又发了什么、免费吗、比 Claude 便宜多少」</div>
+  <div class="per-row"><b>动机</b>FOMO、省钱、技术民族自豪感</div>
+  <div class="per-row"><b>行为</b>看到「免费」「MIT」「击败 GPT/Claude」类文案会点赞转发，不深读基准细节</div>
+</div><div class="per-card">
+  <div class="per-name">硬件/自部署玩家</div>
+  <div class="per-age">25–40 岁，英语与西语为主，家中 16–24GB 显存或二手服务器</div>
+  <div class="per-row"><b>需求</b>真实显存、量化、tok/s 数据与可复现命令</div>
+  <div class="per-row"><b>动机</b>本地隐私、离线可用、成本可控</div>
+  <div class="per-row"><b>行为</b>在评论区先问「要多少 VRAM」，看到官方发布贴会反讽内存门槛，信任实测帖</div>
+</div><div class="per-card">
+  <div class="per-name">开发者工具评估者</div>
+  <div class="per-age">20–35 岁，用 API 或 coding agent 做外包/副业</div>
+  <div class="per-row"><b>需求</b>API 价格、上下文、coding 实测、OpenCode 等免费入口</div>
+  <div class="per-row"><b>动机</b>提高产出、减少订阅支出</div>
+  <div class="per-row"><b>行为</b>关注 OpenCode/OpenRouter 免费额度，会比较 $/M token 与每日额度</div>
+</div><div class="per-card">
+  <div class="per-name">企业合规观察者</div>
+  <div class="per-age">30–50 岁，关注 AI 安全与供应链新闻</div>
+  <div class="per-row"><b>需求</b>监管风向、禁用名单、模型滥用风险</div>
+  <div class="per-row"><b>动机</b>风险控制与采购决策</div>
+  <div class="per-row"><b>行为</b>转发 WION/Reuters 类报道，在评论区表达对开源模型安全性的担忧</div>
+</div></div></div>
+
+<div class="section"><h2>分平台情绪与观察</h2><div class="note-row"><span class="pill sm">Facebook</span><span class="sent neu">中性/混合</span><span>38 条相关帖、10.5K 反应、1,002 评论、1,284 分享；12 月 18 条为峰值。传播由新闻页（The Rundown、WION、Reuters）与多语种开发者号（Midudev、RammCodes、越南语/阿拉伯语号）驱动；主流情绪是称赞开源与低价，但评论区反复出现显存门槛、跑分独立性与安全/监管质疑。评论样本仅抓取首屏 42 条（约 4%），结论置信度中等偏低。</span></div></div>
+
+<div class="meta">
+  生成时间：2026/12/23 23:05:50 ｜ 数据来源：Monid（monid.ai）· TikTok / Instagram / YouTube / Reddit / X 公开数据<br>
+  数据文件：overseas_deepseek_facebook_20261223.json ｜ 声明：评分是基于公开帖子与评论样本的 AI 判断，反映的是样本内信号，不等同于市场规模或销量预测。
+</div>
+</div></body></html>
