@@ -2,7 +2,7 @@
 
 把一个想法、品类或关键词丢进海外社媒，看看当地用户在聊什么、抱怨什么、竞品是谁、有没有人愿意付费，最后产出一份可交付的 HTML 调研报告。
 
-基于 [Monid](https://monid.ai) 数据接口，一次覆盖 **TikTok / Instagram / YouTube / Reddit / X** 五个平台；脚本负责采集与归一化，AI 负责分析、评分与写作。
+基于 [Monid](https://monid.ai) 数据接口，一次覆盖 **TikTok / Instagram / YouTube / Reddit / X** 五个平台，并可选 **Facebook**（付费端点）；脚本负责采集与归一化，AI 负责分析、评分与写作。
 
 ---
 
@@ -28,11 +28,13 @@
 
 > 报告为单文件 HTML，离线可直接打开。该案例也说明本 Skill 不只做「选品验证」，同样适合品牌/话题/竞品调研（见下文「自定义报告标题」）。
 
+**Facebook 专题（2026-12）**：用 `--platforms facebook --mode full` 另跑一轮，38 条相关帖、10.5K 反应、1,002 评论、1,284 分享，评分 **78/100 🟡**（新闻页 + 多语种开发者号主导；显存门槛、跑分独立性与安全/监管是主要质疑）。报告见 [`examples/deepseek-facebook-2026-12/`](examples/deepseek-facebook-2026-12/)。
+
 ---
 
 ## 能做什么
 
-- 一次检索 5 个平台的公开帖子，按相关性 + 互动量排序，并去重
+- 一次检索 5 个平台（可加 Facebook）的公开帖子，按相关性 + 互动量排序，并去重
 - 自动抓取重点帖子的评论（各平台免费额度耗尽时自动切付费兜底）
 - 生成紧凑 `digest.md` 供 AI 阅读，输出结构化 `analysis.json`
 - 按 5 个维度给出 0–100 综合评分与判断，提炼痛点、争议、竞品、信号、画像与分平台情绪
@@ -102,7 +104,7 @@ node "$SKILL_DIR/scripts/render.mjs" --data data/xxx.json --analysis data/xxx.an
 |---|---|---|
 | `--query` | 必填，搜索词（英文效果最好） | — |
 | `--keywords` | 同义词/相关词，逗号分隔，提高召回 | 空 |
-| `--platforms` | `tiktok,instagram,youtube,reddit,x` 子集 | 全部 |
+| `--platforms` | `tiktok,instagram,youtube,reddit,x`，可加 `facebook`（付费，需显式指定） | 前五个 |
 | `--mode` | `fast`（每平台 Top 2 帖评论）或 `full`（Top 4） | `fast` |
 | `--time` | `this-week` / `this-month` / `last-3-months` / `last-6-months` / `all-time` | `last-3-months` |
 | `--max-posts` | 覆盖每平台抓评论的帖数 | 2 / 4 |
@@ -173,22 +175,25 @@ node "$SKILL_DIR/scripts/render.mjs" --data data/xxx.json --analysis data/xxx.an
 | YouTube | `sft /free/youtube/search` → `crawl4ai /youtube/search`（$0.00027） | `sft /free/youtube/comments` → `dataforseo /serp/youtube-comments`（$0.002） |
 | Reddit | `litescrape /reddit/search`（$0.00015） | `sft /free/reddit/comments` → `anyapi /reddit.post_comments`（$0.0005） |
 | X (Twitter) | `sft /free/x/search` → `scrapecreators /twitter/search-posts`（$0.0019，无日期过滤） | `sft /free/x/replies` → `anyapi /twitter.replies`（$0.0002） |
+| Facebook（可选） | `anyapi /facebook.search_posts` route=socialcrawl（$0.00102/条，每次最多 20 条 ≈ $0.0204；full 模式用 `--keywords` 第 1 个词再搜一轮） | `anyapi /facebook.post_comments`（$0.0012/首屏，约 8–10 条） |
 
 - `sft /free/*` 共用免费额度：**50 次/小时、200 次/天（按 workspace）**。脚本检测到限流后自动切付费兜底，无需手动处理。
 - 单次运行成本：免费额度可用时约 **$0.001**；全靠付费兜底时 fast 约 **$0.005–0.012**、full 最坏约 **$0.02**。
+- Facebook 单独计费：搜索每次约 **$0.0204**（20 条，无免费额度），评论每帖约 **$0.0012**；跑一轮 Facebook 专题约 **$0.08**（2 次搜索 + 4 帖评论）。
 - 运行前可用 `monid balance` 查看余额；余额为 0 时先充值。
 
 ---
 
 ## 口径与限制
 
-- **互动口径各平台不同**，只在平台内比较：TikTok = 赞 + 藏×2 + 转×3 + 评×3；YouTube = 赞 + 评×3；Reddit = upvotes + 评×2；X = 赞 + 回复×3 + 转发×3。Instagram 主端点只返回播放量（互动按播放量计），hashtag 回退端点返回真实点赞与评论（赞 + 评×3），以各帖 `engagementBasis` 为准，二者不可混比。
+- **互动口径各平台不同**，只在平台内比较：TikTok = 赞 + 藏×2 + 转×3 + 评×3；YouTube = 赞 + 评×3；Reddit = upvotes + 评×2；X = 赞 + 回复×3 + 转发×3；Facebook = 反应 + 评×3 + 转×3，无播放量。Instagram 主端点只返回播放量（互动按播放量计），hashtag 回退端点返回真实点赞与评论（赞 + 评×3），以各帖 `engagementBasis` 为准，二者不可混比。
 - **相关性过滤**：默认要求命中搜索词全部词元的 60%（单词搜索为 1 个），`RELEVANT` 之外标 `NOT VERIFIED`，分析时不采信。
 - **样本偏差**：关键词搜索结果 + 评论样本，不等于市场规模；结论统一写成「样本显示…」。
 - **已知盲区**：
   - X 免费搜索走 Google 索引，结果常以官方/大号为主，独立讨论会被低估；需结合 Reddit/YouTube 判断真实口碑。
   - Reddit 关键词搜索返回少且杂，相关帖可能只有个位数，样本不足时要在报告中如实写明。
   - Instagram 话题页不存在时主端点 404，回退 hashtag 搜索后数据量仍可能偏小。
+  - Facebook 每次搜索最多返回 20 条、无排序参数；评论只抓首屏（约 8–10 条），评论占全部评论的比例很低，需在报告中标注。
 - **不编造数据**：报告里的每个数字都来自 `data/*.json`；没有就写「无数据 / 样本不足」。
 - **语言**：内容可能是英语、俄语、西语等，结论可用中文，引用证据保留原文关键词。
 
