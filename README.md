@@ -61,33 +61,37 @@ MONID_API_KEY=monid_live_xxxxxxxx
 并激活一次（写入本机凭据库）：
 
 ```bash
-printf '%s' "$MONID_API_KEY" | monid keys add -l workbuddy
+printf '%s' "$MONID_API_KEY" | monid keys add -l default
 monid balance   # 查看余额
 ```
 
-### 2. 安装 Skill
+### 2. 安装 Skill 到你的 Agent
 
-把本仓库放进工作区的 `.workbuddy/skills/overseas-social-research/`：
+本 Skill 是纯 Markdown + Node 脚本，**不绑定任何特定 Agent**。把本仓库放进你所用工具的 skills 目录即可（Codex、Claude Code、WorkBuddy、Cursor 或自建 Agent 都按同一套约定）：
 
 ```bash
 git clone https://github.com/liangdabiao/overseas-social-research-skill.git
-
-# 方式 A：装到当前项目（推荐，随项目走）
-mkdir -p .workbuddy/skills/overseas-social-research
-cp -r overseas-social-research-skill/SKILL.md \
-      overseas-social-research-skill/README.md \
-      overseas-social-research-skill/scripts \
-      .workbuddy/skills/overseas-social-research/
-
-# 方式 B：装到用户级（所有项目可用）
-mkdir -p ~/.workbuddy/skills/overseas-social-research
-cp -r overseas-social-research-skill/SKILL.md \
-      overseas-social-research-skill/README.md \
-      overseas-social-research-skill/scripts \
-      ~/.workbuddy/skills/overseas-social-research/
 ```
 
-在 WorkBuddy 里新开一轮对话，说一句「帮我调研 XX 在海外有没有市场」，或输入 `/overseas-social-research`，即会自动加载。
+| Agent / 工具 | 项目级目录 | 用户级目录 |
+|---|---|---|
+| 通用约定（`.agent`） | `.agent/skills/overseas-social-research/` | `~/.agent/skills/overseas-social-research/` |
+| Claude Code | `.claude/skills/overseas-social-research/` | `~/.claude/skills/overseas-social-research/` |
+| WorkBuddy | `.workbuddy/skills/overseas-social-research/` | `~/.workbuddy/skills/overseas-social-research/` |
+| 其他（Cursor / Codex / 自建） | `.agent/skills/overseas-social-research/`，或直接放项目根 | `~/.agent/skills/overseas-social-research/` |
+
+```bash
+# 以通用 .agent 目录为例（其他 Agent 换成上表对应路径即可）
+mkdir -p .agent/skills/overseas-social-research
+cp -r overseas-social-research-skill/SKILL.md \
+      overseas-social-research-skill/README.md \
+      overseas-social-research-skill/scripts \
+      .agent/skills/overseas-social-research/
+```
+
+如果你的 Agent 没有 skills 目录机制，也可以直接把 `SKILL.md` 的内容作为规则/指令交给它（或让它每次先读 `SKILL.md`），脚本照常运行。
+
+安装后新开一轮对话，说一句「帮我调研 XX 在海外有没有市场」，或输入 `/overseas-social-research`（支持 slash 命令的 Agent），即会自动加载。
 
 > Git Bash（Windows）下手动调 Monid CLI 时，`-e /xxx` 可能被路径改写，需在命令前加 `MSYS_NO_PATHCONV=1`；脚本内部已处理。
 
@@ -107,8 +111,11 @@ AI 会按 4 步执行：明确关键词 → 运行采集脚本 → 读 digest �
 ### 手动运行
 
 ```bash
+# 0) 指向你安装 Skill 的目录（例：~/.agent/skills/overseas-social-research）
+SKILL_DIR=~/.agent/skills/overseas-social-research
+
 # 1) 采集（关键词 / 平台 / 时间 / 模式）
-node .workbuddy/skills/overseas-social-research/scripts/collect.mjs \
+node "$SKILL_DIR/scripts/collect.mjs" \
   --query "portable blender" \
   --keywords "mini blender,blender bottle" \
   --platforms tiktok,instagram,youtube,reddit,x \
@@ -118,7 +125,7 @@ node .workbuddy/skills/overseas-social-research/scripts/collect.mjs \
 # 2) 读 data/overseas_portable_blender_<ts>.digest.md，写同名 .analysis.json（schema 见 SKILL.md）
 
 # 3) 渲染报告
-node .workbuddy/skills/overseas-social-research/scripts/render.mjs \
+node "$SKILL_DIR/scripts/render.mjs" \
   --data data/overseas_portable_blender_<ts>.json \
   --analysis data/overseas_portable_blender_<ts>.analysis.json \
   --out reports/portable_blender.html
