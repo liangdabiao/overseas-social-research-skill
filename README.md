@@ -24,7 +24,7 @@
   - YouTube 是最有信息量的平台：12/15–12/18 四条测评合计 1.56M 播放，既肯定性价比（`Deepseek is the reason we have cheap Luna and Haiku models` 236 赞），也热议「无审查」与华为昇腾
   - TikTok 声量最高但娱乐化：点赞 Top 5 全为俄语梗图，最高一条 1.03M 播放、287.6K 赞
   - Reddit 技术圈最挑剔：r/LocalLLaMA 质疑「12/16GB 显存本地跑」的夸大宣传（1.9K 赞），另有《Claude $20 is better than DeepSeek api》等争议帖
-- 产物：[HTML 报告（在线查看）](https://liangdabiao.github.io/overseas-social-research-skill/) · [HTML 报告] · [analysis.json](examples/deepseek-2026-12/analysis.json) · [digest.md](examples/deepseek-2026-12/digest.md) · [原始数据](examples/deepseek-2026-12/data.json)
+- 产物：[HTML 报告（在线查看）](https://liangdabiao.github.io/overseas-social-research-skill/) · [仓库内报告文件](examples/deepseek-2026-12/deepseek_overseas_20261223.html) · [analysis.json](examples/deepseek-2026-12/analysis.json) · [digest.md](examples/deepseek-2026-12/digest.md) · [原始数据](examples/deepseek-2026-12/data.json)
 
 > 报告为单文件 HTML，离线可直接打开。该案例也说明本 Skill 不只做「选品验证」，同样适合品牌/话题/竞品调研（见下文「自定义报告标题」）。
 
