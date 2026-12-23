@@ -58,7 +58,7 @@ const verdict = analysis.verdict || band.label;
 
 const platforms = meta.platforms || Object.keys(summary.byPlatform || {});
 const bp = summary.byPlatform || {};
-const PLATFORM_LABEL = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', reddit: 'Reddit', x: 'X (Twitter)' };
+const PLATFORM_LABEL = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', reddit: 'Reddit', x: 'X (Twitter)', facebook: 'Facebook' };
 
 // ---------- sections ----------
 function bullets(items, cls = '') {
