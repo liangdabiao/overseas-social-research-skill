@@ -2,7 +2,7 @@
 /**
  * collect.mjs - Overseas social media data collector built on the Monid CLI.
  *
- * Searches TikTok / Instagram / YouTube / Reddit / X for a keyword, ranks the
+ * Searches TikTok / Instagram / YouTube / Reddit / X / Facebook for a keyword, ranks the
  * posts by engagement, pulls comments for the top posts, normalizes everything
  * into one JSON file and writes a compact digest for the agent to analyze.
  *
@@ -11,8 +11,8 @@
  *
  * Options:
  *   --query <text>         Required. Search keyword (English works best).
- *   --keywords <a,b>       Extra synonyms / related words used for relevance checks.
- *   --platforms <list>     Comma list of tiktok,instagram,youtube,reddit,x (default: all).
+ *   --keywords <a,b>       Extra synonyms / related words (full mode: TikTok adds most-liked, Facebook runs #1 as a 2nd query).
+ *   --platforms <list>     Comma list of tiktok,instagram,youtube,reddit,x,facebook (default: first five; facebook is opt-in, paid ~$0.02/call).
  *   --mode fast|full       fast = 2 posts/platform comments, full = 4 (default: fast).
  *   --time <range>         this-week | this-month | last-3-months | last-6-months | all-time
  *                          (default: last-3-months; YouTube is never date-filtered).
@@ -55,7 +55,7 @@ const TIME = arg('time', 'last-3-months');
 const CONCURRENCY = Math.max(1, Number(arg('concurrency', '4')) || 4);
 const MAX_POSTS = Number(arg('max-posts', MODE === 'fast' ? '2' : '4')) || (MODE === 'fast' ? 2 : 4);
 for (const p of PLATFORMS) {
-  if (!['tiktok', 'instagram', 'youtube', 'reddit', 'x'].includes(p)) throw new Error(`Unknown platform: ${p}`);
+  if (!['tiktok', 'instagram', 'youtube', 'reddit', 'x', 'facebook'].includes(p)) throw new Error(`Unknown platform: ${p}`);
 }
 
 const TS = new Date();
@@ -399,7 +399,40 @@ async function collectX() {
   }
 }
 
-const SEARCH = { tiktok: collectTikTok, instagram: collectInstagram, youtube: collectYouTube, reddit: collectReddit, x: collectX };
+/**
+ * Facebook: paid only (no free sft endpoint). anyapi /facebook.search_posts, route=socialcrawl
+ * ($0.00102/result, max $0.0204 per 20-post call, ~79% uptime). full mode runs a 2nd query from --keywords.
+ */
+async function collectFacebook() {
+  const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const queries = MODE === 'full' && EXTRA.length ? [QUERY, EXTRA[0]] : [QUERY];
+  const seen = new Set();
+  for (const q of queries) {
+    const input = { query: q, limit: 20, route: 'socialcrawl' };
+    if (SINCE) input.startDate = ymd(SINCE);
+    input.endDate = ymd(TS);
+    const r = await monid('anyapi', '/facebook.search_posts', { input, retry: 0 });
+    calls.push({ platform: 'facebook', endpoint: `anyapi /facebook.search_posts (q=${q}, socialcrawl)`, ok: !!r });
+    for (const v of r?.data?.items || []) {
+      const id = String(v.id || '');
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      const text = v.text || '';
+      const metrics = { views: null, likes: num(v.reactionCount), comments: num(v.commentCount), shares: num(v.shareCount), saves: null };
+      posts.push({
+        platform: 'facebook', id, url: v.url || '',
+        author: v.authorName || 'unknown', text,
+        publishedAt: v.createdUtc ? new Date(num(v.createdUtc) * 1000).toISOString() : null,
+        metrics,
+        engagement: metrics.likes + metrics.comments * 3 + metrics.shares * 3,
+        engagementBasis: 'reactions + comments*3 + shares*3',
+        relevant: isRelevant(text),
+      });
+    }
+  }
+}
+
+const SEARCH = { tiktok: collectTikTok, instagram: collectInstagram, youtube: collectYouTube, reddit: collectReddit, x: collectX, facebook: collectFacebook };
 
 function normFreeComments(platform, res) {
   if (!res) return [];
@@ -443,6 +476,12 @@ async function paidComments(post, limit) {
     return (r?.data?.items || []).map(c => ({ author: c.authorHandle || 'unknown', text: c.text || '', likes: c.likeCount, replies: c.replyCount,
       postedAt: c.createdUtc ? new Date(Number(c.createdUtc) * 1000).toISOString() : null }));
   }
+  if (post.platform === 'facebook') {
+    const r = await monid('anyapi', '/facebook.post_comments', { input: { url: post.url, pages: 1 }, retry: 0 });
+    calls.push({ platform: 'facebook', endpoint: 'anyapi /facebook.post_comments', ok: !!r, postId: post.id });
+    return (r?.data?.comments || []).map(c => ({ author: c.author || 'unknown', text: c.text || '', likes: c.reactions, replies: c.replies,
+      postedAt: c.createdUtc ? new Date(Number(c.createdUtc) * 1000).toISOString() : null }));
+  }
   return [];
 }
 
@@ -468,8 +507,8 @@ async function fetchComments(post, limit = 20) {
       list = normFreeComments(post.platform, res);
     }
   }
-  // Free quota exhausted (or free call failed with rate-limit): fall back to the cheap paid endpoint.
-  if (!list.length && FREE_LIMITED) {
+  // Free quota exhausted, free call rate-limited, or platform has no free endpoint (facebook): use paid.
+  if (!list.length && (FREE_LIMITED || !FREE_EP[post.platform])) {
     list = await paidComments(post, limit);
   }
   for (const c of list) {
